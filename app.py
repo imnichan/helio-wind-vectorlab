@@ -9,8 +9,8 @@ Función dentro del simulador:
     interactivo nacional y coordina la navegación por pestañas entre los cinco
     apartados del simulador.
 
-Responsable del equipo:
-    Integrante 1 — Arquitectura del Sistema, UI/UX e Integración de Módulos.
+Responsable del equipo (Nabla Chiapas):
+    Alexander Arroyo Ruiz (Matrícula: 253426) — Arquitecto UI/Responsive, Integración, Despliegue y Manual.
 
 Conceptos de Cálculo Vectorial coordinados en la plataforma:
     - Optimización mediante Vector Gradiente (∇P) en el módulo Solar.

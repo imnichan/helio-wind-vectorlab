@@ -7,8 +7,8 @@ Función dentro del simulador:
     gradiente, grafica tanto el panel 3D como la superficie de potencia P(β, γ),
     y permite al usuario ubicar automáticamente la orientación óptima.
 
-Responsable del equipo:
-    Integrante 2 — Módulo Solar y Optimización mediante Gradiente.
+Responsable del equipo (Nabla Chiapas):
+    Carlos Alberto Lazaro (Matrícula: 253457) — Líder de Módulo 1 (Solar) e Imagen del Panel.
 
 Conceptos de Cálculo Vectorial implementados:
     - Vectores unitarios en R³ en coordenadas esféricas: vector normal n̂(β, γ) y

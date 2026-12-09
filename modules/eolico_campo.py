@@ -8,8 +8,8 @@ Función dentro del simulador:
     extraíble según altura del buje y radio de aspas, y renderiza un esquema
     interactivo del aerogenerador en Plotly.
 
-Responsable del equipo:
-    Integrante 3 — Campo Vectorial del Viento y Modelo de Turbina Eólica.
+Responsable del equipo (Nabla Chiapas):
+    Agustin Mauricio Gomez (Matrícula: 253404) — Líder de Módulo 2 (Eólico) y Campo Vectorial.
 
 Conceptos de Cálculo Vectorial implementados:
     - Campo vectorial bidimensional V: R² → R², V(x, y) = (Vx(x, y), Vy(x, y)).

@@ -8,8 +8,8 @@ Función dentro del simulador:
     la mitigación de dióxido de carbono (kg y toneladas de CO₂) y la proyección
     estacional anual.
 
-Responsable del equipo:
-    Integrante 6 — Impacto Económico, Ambiental y Documentación de Usuario.
+Responsable del equipo (Nabla Chiapas):
+    Carlos Mario Muñoz (Matrícula: 253687) — Líder de Módulo 4 (Impacto) y Balance Energético.
 
 Conceptos cuantitativos implementados:
     - Balance energético neto: E_neta = max(0, E_solar + E_eólica - E_pérdidas).

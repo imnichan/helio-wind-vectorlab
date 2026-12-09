@@ -7,8 +7,8 @@ Función dentro del simulador:
     en `eolico_campo.py`, genera sus mapas de calor interactivos y clasifica el
     terreno en zonas aptas, de precaución y no aptas para instalar aerogeneradores.
 
-Responsable del equipo:
-    Integrante 4 — Operadores Vectoriales Eólicos (Divergencia, Rotacional y Aptitud).
+Responsable del equipo (Nabla Chiapas):
+    Jose Damian Anzueto (Matrícula: 253732) — Líder de Operadores Vectoriales y Zonas Aptas.
 
 Conceptos de Cálculo Vectorial implementados:
     - Divergencia bidimensional: ∇ · V = ∂Vx/∂x + ∂Vy/∂y (fuentes/sumideros o

@@ -7,8 +7,8 @@ Función dentro del simulador:
     sesión compartida (`st.session_state`) y las utilidades visuales reutilizables
     (inyección de CSS y estilo base transparente para gráficas Plotly).
 
-Responsable del equipo:
-    Integrante 1 — Arquitectura del Sistema, UI/UX y Parámetros Compartidos.
+Responsable del equipo (Nabla Chiapas):
+    Alexander Arroyo Ruiz (Matrícula: 253426) — Arquitecto UI/Responsive, Integración, Despliegue y Manual.
 
 Conceptos matemáticos y físicos de soporte:
     - Constantes físicas normalizadas: irradiancia STC (1000 W/m²), densidad del

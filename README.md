@@ -49,11 +49,11 @@ El simulador parte de condiciones geográficas y climáticas reales de **Chiapas
 
 | Módulo | Conceptos de Cálculo Vectorial | Ecuaciones Principales | Funciones y Librerías Reales |
 | :--- | :--- | :--- | :--- |
-| **[`modules/solar.py`](modules/solar.py)** | Vectores unitarios en $\mathbb{R}^3$, producto escalar, derivadas parciales y vector gradiente | $P(\beta,\gamma)=P_{\text{pico}}\max(0,\hat{n}\cdot\hat{s})$<br>$\nabla P=\left(\frac{\partial P}{\partial\beta},\frac{\partial P}{\partial\gamma}\right)$ | `_construir_modelo_simbolico_solar()`, `calcular_potencia_y_gradiente()`, `_crear_figura_panel_3d()`, `_crear_figura_superficie_potencia()` (`SymPy`, `NumPy`, `Plotly Mesh3d/Surface`) |
-| **[`modules/eolico_campo.py`](modules/eolico_campo.py)** | Campo vectorial 2D, norma euclidiana, líneas de corriente, energía cinética y potencia cúbica | $\vec{V}(x,y)=(V_x,V_y)$<br>$e_c=\frac{1}{2}\|\vec{V}\|^2,\;\frac{P_{\text{din}}}{A}=\frac{1}{2}\rho\|\vec{V}\|^3$<br>$P=\frac{1}{2}\rho\pi R^2 C_p v^3$ | `obtener_campo_viento_simbolico()`, `evaluar_campo_en_malla()`, `calcular_potencia_eolica_kw()`, `calcular_magnitud_cinetica_viento()`, `_graficar_campo_viento()`, `_construir_svg_aerogenerador()` (`SymPy`, `Matplotlib`, `SVG/CSS` en `st.iframe`) |
-| **[`modules/eolico_operadores.py`](modules/eolico_operadores.py)** | Divergencia, rotacional en $\mathbb{R}^2$ (componente $\hat{k}$) y optimización restringida | $\nabla\cdot\vec{V}=\frac{\partial V_x}{\partial x}+\frac{\partial V_y}{\partial y}$<br>$(\nabla\times\vec{V})_z=\frac{\partial V_y}{\partial x}-\frac{\partial V_x}{\partial y}$ | `_construir_operadores_simbolicos()`, `evaluar_operadores_y_aptitud()`, `_evaluar_punto()`, `_heatmap_operador()` (`SymPy`, `NumPy`, `Plotly Heatmap`) |
-| **[`modules/energia.py`](modules/energia.py)** | Integral doble sobre región rectangular $R$ e integral de línea sobre curva paramétrica $C$ | $E_{\text{solar}}=\eta\,\text{HSP}\iint_R I(x,y)\,dA$<br>$E_{\text{pérd}}=\int_C \vec{F}_{\text{pérd}}\cdot d\vec{r}$ | `calcular_integral_doble_irradiancia()`, `calcular_integral_linea_perdidas()`, `_graficar_irradiancia_superficie()`, `_graficar_trayectoria_perdidas()` (`SciPy dblquad/quad`, `SymPy`, `Plotly Surface/Scatter`) |
-| **[`modules/impacto.py`](modules/impacto.py)** | Balance energético neto, conversión lineal económica y ambiental | $E_{\text{neta}}=\max(0,E_{\text{solar}}+E_{\text{eólica}}-E_{\text{pérd}})$<br>$M_{\text{CO}_2}=E_{\text{neta}}\cdot f_{\text{red}}$ | `calcular_indicadores_impacto()`, `_graficar_comparativa_mensual()`, `_graficar_proyeccion_anual()` (`NumPy`, `Plotly Bar/Scatter`) |
+| **[`modules/solar.py`](modules/solar.py)** | Vectores unitarios en ℝ³, producto escalar, derivadas parciales y vector gradiente | <code>P(β, γ) = P<sub>pico</sub> · max(0, n̂ · ŝ)</code><br><code>∇P = (∂P/∂β, ∂P/∂γ)</code> | `_construir_modelo_simbolico_solar()`, `calcular_potencia_y_gradiente()`, `_crear_figura_panel_3d()`, `_crear_figura_superficie_potencia()` (`SymPy`, `NumPy`, `Plotly Mesh3d/Surface`) |
+| **[`modules/eolico_campo.py`](modules/eolico_campo.py)** | Campo vectorial 2D, norma euclidiana, líneas de corriente, energía cinética y potencia cúbica | <code>V(x, y) = (V<sub>x</sub>, V<sub>y</sub>)</code><br><code>e<sub>c</sub> = ½‖V‖² · P<sub>din</sub>/A = ½ρ‖V‖³</code><br><code>P = ½ρπR²C<sub>p</sub>v³</code> | `obtener_campo_viento_simbolico()`, `evaluar_campo_en_malla()`, `calcular_potencia_eolica_kw()`, `calcular_magnitud_cinetica_viento()`, `_graficar_campo_viento()`, `_construir_svg_aerogenerador()` (`SymPy`, `Matplotlib`, `SVG/CSS` en `st.iframe`) |
+| **[`modules/eolico_operadores.py`](modules/eolico_operadores.py)** | Divergencia, rotacional en ℝ² (componente k̂) y optimización restringida | <code>∇ · V = ∂V<sub>x</sub>/∂x + ∂V<sub>y</sub>/∂y</code><br><code>(∇ × V)<sub>z</sub> = ∂V<sub>y</sub>/∂x − ∂V<sub>x</sub>/∂y</code> | `_construir_operadores_simbolicos()`, `evaluar_operadores_y_aptitud()`, `_evaluar_punto()`, `_heatmap_operador()` (`SymPy`, `NumPy`, `Plotly Heatmap`) |
+| **[`modules/energia.py`](modules/energia.py)** | Integral doble sobre región rectangular R e integral de línea sobre curva paramétrica C | <code>E<sub>solar</sub> = η · HSP ∬<sub>R</sub> I(x, y) dA</code><br><code>E<sub>pérd</sub> = ∫<sub>C</sub> F<sub>pérd</sub> · dr</code> | `calcular_integral_doble_irradiancia()`, `calcular_integral_linea_perdidas()`, `_graficar_irradiancia_superficie()`, `_graficar_trayectoria_perdidas()` (`SciPy dblquad/quad`, `SymPy`, `Plotly Surface/Scatter`) |
+| **[`modules/impacto.py`](modules/impacto.py)** | Balance energético neto, conversión lineal económica y ambiental | <code>E<sub>neta</sub> = max(0, E<sub>solar</sub> + E<sub>eólica</sub> − E<sub>pérd</sub>)</code><br><code>M<sub>CO₂</sub> = E<sub>neta</sub> · f<sub>red</sub></code> | `calcular_indicadores_impacto()`, `_graficar_comparativa_mensual()`, `_graficar_proyeccion_anual()` (`NumPy`, `Plotly Bar/Scatter`) |
 
 ---
 
@@ -108,9 +108,10 @@ sudo apt update && sudo apt install -y python3 python3-venv python3-pip
 
 ### Configuración del entorno y arranque
 
-1. **Clonar o ingresar a la carpeta del proyecto:**
+1. **Clonar el repositorio e ingresar a la carpeta del proyecto:**
 
 ```bash
+git clone https://github.com/imnichan/helio-wind-vectorlab.git
 cd helio-wind-vectorlab
 ```
 
@@ -158,11 +159,11 @@ Para validar la compilación de todos los módulos y ejecutar la prueba integral
 - **Docente:** Dr. Alonso Guadalupe Hernández Mendoza
 - **Enfoque regional:** Chiapas, México (*Tuxtla Gutiérrez* y *Arriaga* integrados con perfiles de referencia nacional)
 
-| Rol | Integrante | Archivos asignados | Responsabilidad técnica y matemática |
-| :--- | :--- | :--- | :--- |
-| **1. Arquitectura, UI/UX y Perfiles Regionales** | `[Nombre Integrante 1]` | `app.py`, `assets/styles.css`, `modules/utils.py` | Integración general, tema oscuro CAD, mapa `Scattergeo`, perfiles `PERFILES_MEXICO` y gestión de `st.session_state`. |
-| **2. Módulo Solar y Gradiente** | `[Nombre Integrante 2]` | `modules/solar.py` | Modelo $P(\beta, \gamma)$ por producto escalar, cálculo simbólico del gradiente $\nabla P$ en SymPy, panel 3D y orientación óptima. |
-| **3. Campo Vectorial Eólico y Turbina SVG** | `[Nombre Integrante 3]` | `modules/eolico_campo.py` | Campo vectorial $\vec{V}(x,y)$ en Matplotlib, aerogenerador SVG animado paramétrico, energía cinética específica y límite de Betz. |
-| **4. Operadores Vectoriales Eólicos** | `[Nombre Integrante 4]` | `modules/eolico_operadores.py` | Cálculo simbólico/numérico de divergencia ($\nabla \cdot \vec{V}$) y rotacional ($(\nabla \times \vec{V})_z$) más clasificación de zonas aptas. |
-| **5. Integración Energética y Pérdidas** | `[Nombre Integrante 5]` | `modules/energia.py` | Integral doble de irradiancia ($\iint_R I\,dA$) e integral de línea de pérdidas ($\int_C \vec{F}\cdot d\vec{r}$) en SciPy (`kWh/día`, `kWh/mes`). |
-| **6. Impacto Económico, Ambiental y Docs** | `[Nombre Integrante 6]` | `modules/impacto.py`, `docs/manual_usuario.md` | Balance generación vs. consumo, ahorro en MXN, mitigación de $\text{CO}_2$, proyección estacional y manual de usuario. |
+| # | Integrante | Matrícula | Rol | Archivos asignados | Responsabilidad técnica y matemática |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| **1** | **Carlos Alberto Lazaro** | `253457` | Líder de Módulo 1 (Solar) e Imagen del Panel | `modules/solar.py` | Sliders de orientación (β, γ), representación visual 3D interactiva del panel solar, cálculo simbólico del gradiente ∇P en SymPy y lógica de orientación óptima. |
+| **2** | **Agustin Mauricio Gomez** | `253404` | Líder de Módulo 2 (Eólico) y Campo Vectorial | `modules/eolico_campo.py` | Representación animada del aerogenerador SVG paramétrico, generación del campo vectorial V(x, y) en Matplotlib, líneas de corriente, energía cinética específica y límite de Betz. |
+| **3** | **Jose Damian Anzueto** | `253732` | Líder de Operadores Vectoriales y Zonas Aptas | `modules/eolico_operadores.py` | Implementación en Python/SymPy/NumPy de divergencia (∇ · V) y rotacional vertical ((∇ × V)<sub>z</sub>), mapas de calor y clasificación de zonas aptas de instalación. |
+| **4** | **Joseph Emiliano Ovando** | `253446` | Líder de Módulo 3 (Energía e Integrales) | `modules/energia.py` | Motor de cálculo numérico en SciPy (`dblquad` y `quad`), integral doble de irradiancia, integral de línea para pérdidas en cableado y despliegue de resultados en kWh/día y kWh/mes. |
+| **5** | **Carlos Mario Muñoz** | `253687` | Líder de Módulo 4 (Impacto) y Balance Energético | `modules/impacto.py` | Cálculo de CO₂ evitado, comparativa de energía generada vs. consumida, ahorro económico en MXN y proyección estacional anual. |
+| **6** | **Alexander Arroyo Ruiz** | `253426` | Arquitecto UI/Responsive, Integración, Despliegue y Manual | `app.py`, `assets/styles.css`, `modules/utils.py`, `docs/manual_usuario.md` | Estructura responsiva (computadora y móvil), navegación sin recarga, tema oscuro CAD, perfiles regionales (`PERFILES_MEXICO`), integración global en `st.session_state`, despliegue funcional y manual de usuario. |

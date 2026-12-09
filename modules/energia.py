@@ -8,8 +8,8 @@ Función dentro del simulador:
     y cuantifica las pérdidas de cableado mediante una integral de línea sobre un
     campo vectorial de resistencia, publicando el balance neto hacia `impacto.py`.
 
-Responsable del equipo:
-    Integrante 5 — Integración Energética (Integrales Múltiples y de Línea).
+Responsable del equipo (Nabla Chiapas):
+    Joseph Emiliano Ovando (Matrícula: 253446) — Líder de Módulo 3 (Energía e Integrales).
 
 Conceptos de Cálculo Vectorial implementados:
     - Integral doble sobre región rectangular R = [0, L] × [0, W]:
