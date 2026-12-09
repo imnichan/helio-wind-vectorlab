@@ -82,7 +82,8 @@ helio-wind-vectorlab/
 ├── assets/
 │   └── styles.css                 # Cuadrícula CAD, tarjetas de telemetría, JetBrains Mono y media queries
 ├── docs/
-│   ├── logo.png                   # Logotipo oficial del proyecto (activo visual)
+│   ├── logo.png                   # Logotipo oficial de Helio-Wind VectorLab
+│   ├── team_logo.png              # Logotipo oficial del equipo Nabla Chiapas
 │   ├── manual_usuario.md          # Manual de usuario del simulador
 │   └── screenshots/               # Capturas de pantalla para escritorio y móvil
 └── modules/
@@ -147,6 +148,10 @@ Para validar la compilación de todos los módulos y ejecutar la prueba integral
 ---
 
 ## Equipo Desarrollador — Nabla Chiapas
+
+<div align="center">
+  <img src="docs/team_logo.png" alt="Logo Equipo Nabla Chiapas" width="140" />
+</div>
 
 - **Contexto académico:** Examen Extraordinario — Cálculo Vectorial | Desarrollo de Software (4.º Cuatrimestre)
 - **Carrera:** Ingeniería en Tecnologías de la Información e Innovación Digital
