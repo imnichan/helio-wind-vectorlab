@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Consola Técnica Oscura — Ingeniería & Telemetría (PC y Móvil)
+   Consola Técnica Clara — Ingeniería & Telemetría (PC y Móvil)
    Proyecto: Simulador de Cálculo Vectorial - Generación Distribuida
    ========================================================================== */
 
@@ -18,12 +18,12 @@ header[data-testid="stHeader"] {
     background: transparent !important;
 }
 
-/* Lienzo principal con cuadrícula sutil tipo blueprint CAD */
+/* Lienzo principal claro con cuadrícula sutil tipo blueprint CAD */
 [data-testid="stAppViewContainer"] {
-    background-color: #0B1120;
+    background-color: #F8FAFC;
     background-image:
-        linear-gradient(rgba(30, 41, 59, 0.34) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 41, 59, 0.34) 1px, transparent 1px);
+        linear-gradient(rgba(203, 213, 225, 0.42) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(203, 213, 225, 0.42) 1px, transparent 1px);
     background-size: 32px 32px;
 }
 
@@ -36,10 +36,10 @@ header[data-testid="stHeader"] {
     max-width: 1440px;
 }
 
-/* Barra lateral oscura tipo panel de instrumentos */
+/* Barra lateral clara tipo panel de instrumentos */
 section[data-testid="stSidebar"] {
-    background-color: #0F172A;
-    border-right: 1px solid #1E293B;
+    background-color: #FFFFFF;
+    border-right: 1px solid #E2E8F0;
 }
 
 /* Encabezado compacto estilo consola */
@@ -49,7 +49,7 @@ section[data-testid="stSidebar"] {
     gap: 0.2rem;
     padding: 0.5rem 0 0.85rem 0;
     margin-bottom: 0.85rem;
-    border-bottom: 1px solid #1E293B;
+    border-bottom: 1px solid #CBD5E1;
 }
 
 .app-header-badge {
@@ -61,9 +61,9 @@ section[data-testid="stSidebar"] {
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #22D3EE;
-    background-color: rgba(6, 182, 212, 0.12);
-    border: 1px solid rgba(6, 182, 212, 0.32);
+    color: #0369A1;
+    background-color: rgba(2, 132, 199, 0.10);
+    border: 1px solid rgba(2, 132, 199, 0.28);
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
 }
@@ -71,7 +71,7 @@ section[data-testid="stSidebar"] {
 .app-header h1 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #F1F5F9;
+    color: #0F172A;
     margin: 0.15rem 0 0 0;
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -79,18 +79,19 @@ section[data-testid="stSidebar"] {
 
 .app-header p {
     font-size: 0.88rem;
-    color: #94A3B8;
+    color: #475569;
     margin: 0;
 }
 
 /* Ficha técnica compacta de cabecera por módulo */
 .tech-brief {
-    background-color: #111827;
-    border: 1px solid #1E293B;
-    border-left-width: 3px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-left-width: 4px;
     border-radius: 10px;
     padding: 0.72rem 1rem;
     margin-bottom: 0.95rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .tech-brief-title {
@@ -104,14 +105,14 @@ section[data-testid="stSidebar"] {
 
 .tech-brief-body {
     font-size: 0.86rem;
-    color: #CBD5E1;
+    color: #334155;
     line-height: 1.45;
 }
 
 /* Métricas (st.metric) como tarjetas de telemetría sin truncado (...) */
 [data-testid="stMetric"] {
-    background-color: #111827;
-    border: 1px solid #1E293B;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
     border-radius: 12px;
     padding: 0.78rem 0.85rem;
     min-height: 110px;
@@ -120,19 +121,19 @@ section[data-testid="stSidebar"] {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 2px 8px rgba(2, 6, 23, 0.35);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
     transition: border-color 0.15s ease;
 }
 
 [data-testid="stMetric"]:hover {
-    border-color: #334155;
+    border-color: #94A3B8;
 }
 
 [data-testid="stMetricLabel"],
 [data-testid="stMetricLabel"] * {
     font-size: 0.78rem !important;
     font-weight: 600 !important;
-    color: #94A3B8 !important;
+    color: #475569 !important;
     white-space: normal !important;
     overflow: visible !important;
     text-overflow: unset !important;
@@ -142,9 +143,9 @@ section[data-testid="stSidebar"] {
 [data-testid="stMetricValue"],
 [data-testid="stMetricValue"] > div {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
-    font-size: clamp(0.98rem, 1.25vw, 1.26rem) !important;
+    font-size: clamp(0.88rem, 1.08vw, 1.12rem) !important;
     font-weight: 700 !important;
-    color: #F1F5F9 !important;
+    color: #0F172A !important;
     line-height: 1.2 !important;
     white-space: normal !important;
     overflow: visible !important;
@@ -156,18 +157,18 @@ section[data-testid="stSidebar"] {
 [data-testid="stMetricDelta"] > div {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
     font-size: 0.76rem !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
     white-space: normal !important;
     overflow: visible !important;
     text-overflow: unset !important;
 }
 
-/* Contenedores con borde estilo consola oscura */
+/* Contenedores con borde estilo consola clara con fondo blanco */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #111827;
-    border: 1px solid #1E293B !important;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1 !important;
     border-radius: 12px !important;
-    box-shadow: 0 2px 10px rgba(2, 6, 23, 0.35);
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
 }
 
 /* Espaciado táctil cómodo para controles en PC y celular */
@@ -189,16 +190,16 @@ section[data-testid="stSidebar"] {
     font-weight: 600;
 }
 
-/* Pestañas (st.tabs) — Barra segmentada técnica oscura */
+/* Pestañas (st.tabs) — Barra segmentada técnica clara de alto contraste */
 .stTabs div[data-baseweb="tab-list"] {
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
     gap: 6px;
-    background-color: #111827;
+    background-color: #F1F5F9;
     padding: 4px;
     border-radius: 10px;
-    border: 1px solid #1E293B;
+    border: 1px solid #CBD5E1;
     margin-bottom: 1rem;
     overflow: visible !important;
 }
@@ -219,7 +220,7 @@ section[data-testid="stSidebar"] {
     border-radius: 8px !important;
     font-size: 0.86rem !important;
     font-weight: 600 !important;
-    color: #94A3B8 !important;
+    color: #334155 !important;
     background-color: transparent !important;
     border: 1px solid transparent !important;
     overflow: visible !important;
@@ -234,19 +235,19 @@ section[data-testid="stSidebar"] {
 }
 
 .stTabs button[data-baseweb="tab"]:not([aria-selected="true"]):hover {
-    color: #F1F5F9 !important;
-    background-color: #1E293B !important;
-    border-color: #334155 !important;
+    color: #0F172A !important;
+    background-color: #E2E8F0 !important;
+    border-color: #CBD5E1 !important;
 }
 
 .stTabs button[data-baseweb="tab"][aria-selected="true"] {
-    color: #0B1120 !important;
-    background-color: #06B6D4 !important;
-    border-color: #22D3EE !important;
-    box-shadow: 0 1px 6px rgba(6, 182, 212, 0.35);
+    color: #FFFFFF !important;
+    background-color: #0F172A !important;
+    border-color: #0F172A !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
 }
 
-/* Badges de diagnóstico en modo oscuro */
+/* Badges de diagnóstico en modo claro */
 .status-badge {
     display: inline-block;
     padding: 0.24rem 0.7rem;
@@ -257,21 +258,21 @@ section[data-testid="stSidebar"] {
 }
 
 .status-apto {
-    background-color: rgba(16, 185, 129, 0.16);
-    color: #34D399;
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.40);
 }
 
 .status-precaucion {
     background-color: rgba(245, 158, 11, 0.16);
-    color: #FBBF24;
-    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #B45309;
+    border: 1px solid rgba(245, 158, 11, 0.45);
 }
 
 .status-no-apto {
-    background-color: rgba(239, 68, 68, 0.16);
-    color: #F87171;
-    border: 1px solid rgba(239, 68, 68, 0.35);
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #B91C1C;
+    border: 1px solid rgba(239, 68, 68, 0.40);
 }
 
 /* Título sutil de sección en paneles de control */
@@ -281,7 +282,7 @@ section[data-testid="stSidebar"] {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #94A3B8;
+    color: #475569;
     margin-bottom: 0.4rem;
 }
 

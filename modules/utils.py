@@ -104,6 +104,29 @@ PERFILES_MEXICO: Dict[str, Dict[str, float]] = {
         "irradiancia": 980.0,
         "viento_base": 8.6,
     },
+    "Suchiapa, Chiapas": {
+        "latitud": 16.615,
+        "longitud": -93.100,
+        "hsp": 5.6,
+        "irradiancia": 965.0,
+        "viento_base": 4.1,
+    },
+}
+
+# Tecnologías fotovoltaicas disponibles y su factor de eficiencia/rendimiento nominal
+TECNOLOGIAS_PANEL: Dict[str, Dict[str, float]] = {
+    "Monocristalino": {
+        "eficiencia": 0.21,
+        "factor_rendimiento": 1.00,
+    },
+    "Policristalino": {
+        "eficiencia": 0.17,
+        "factor_rendimiento": 0.88,
+    },
+    "Amorfo": {
+        "eficiencia": 0.10,
+        "factor_rendimiento": 0.65,
+    },
 }
 
 
@@ -146,6 +169,7 @@ def inicializar_estado() -> None:
         # Perfil regional y parámetros globales (barra lateral en app.py)
         "sitio_seleccionado": "Tuxtla Gutiérrez, Chiapas",
         "latitud_sitio": perfil_inicial["latitud"],       # Latitud geográfica (grados °)
+        "longitud_sitio": perfil_inicial["longitud"],     # Longitud geográfica (grados °)
         "consumo_mensual_kwh": 450.0,                     # Consumo eléctrico del usuario (kWh/mes)
         "tarifa_kwh": CONSTANTES_FISICAS["TARIFA_ELECTRICA_MXN_KWH"],  # Tarifa (MXN/kWh)
         "horas_sol_pico": perfil_inicial["hsp"],          # Horas Sol Pico (h/día)
@@ -153,7 +177,15 @@ def inicializar_estado() -> None:
         # Módulo 1: Solar (solar.py)
         "solar_inclinacion": 21.0,        # Ángulo de inclinación β del panel (grados °, 0-90)
         "solar_azimut": 0.0,              # Ángulo azimutal γ del panel (grados °, -180 a 180)
-        "solar_area_m2": 12.0,            # Área activa del arreglo fotovoltaico (m²)
+        "solar_tipo_panel": "Monocristalino",  # Tecnología del módulo fotovoltaico
+        "solar_potencia_panel_w": 450.0,  # Potencia nominal por panel (W)
+        "solar_voltaje_v": 41.5,          # Voltaje nominal de operación Vmp (V)
+        "solar_corriente_a": 10.84,       # Corriente nominal de operación Imp (A)
+        "solar_num_paneles": 6,           # Cantidad de paneles en el arreglo (N >= 1)
+        "solar_eficiencia_panel": 0.21,   # Eficiencia nominal según tecnología (adimensional)
+        "solar_factor_tecnologia": 1.00,  # Factor de rendimiento relativo de tecnología
+        "solar_potencia_pico_kw": 2.70,   # Capacidad pico nominal instalada (kWp)
+        "solar_area_m2": 12.86,           # Área activa del arreglo fotovoltaico (m²)
         "solar_factor_orientacion": 1.0,  # Factor coseno efectivo max(0, n̂ · ŝ) (adimensional)
         "solar_potencia_actual_kw": 2.4,  # Potencia solar instantánea estimada (kW)
         # Módulo 2: Eólico (eolico_campo.py y eolico_operadores.py)
@@ -284,55 +316,57 @@ def aplicar_estilo_plotly(
     altura: int = 380,
     es_3d: bool = False,
 ) -> Any:
-    """Aplica plantilla oscura transparente de consola CAD a cualquier figura Plotly.
+    """Aplica plantilla clara de alto contraste con fondo blanco a figuras Plotly.
 
     Args:
         fig (plotly.graph_objects.Figure): Figura Plotly previamente construida.
         titulo (str): Título principal de la gráfica.
         altura (int): Altura del lienzo en píxeles (`px`).
-        es_3d (bool): Si es `True`, ajusta márgenes y rejillas de escena 3D oscura.
+        es_3d (bool): Si es `True`, ajusta márgenes y rejillas de escena 3D blanca.
 
     Returns:
-        plotly.graph_objects.Figure: La misma figura con `template="plotly_dark"`,
-        fondo transparente y rejillas `#1E293B`.
+        plotly.graph_objects.Figure: La misma figura con `template="plotly_white"`,
+        fondo blanco `#FFFFFF` y rejillas `#CBD5E1`.
     """
     margen = dict(l=12, r=12, t=48, b=12) if es_3d else dict(l=18, r=18, t=54, b=24)
     fig.update_layout(
-        template="plotly_dark",
+        template="plotly_white",
         title=dict(
             text=titulo,
-            font=dict(size=13.5, color="#F1F5F9", family="sans-serif"),
+            font=dict(size=13.5, color="#0F172A", family="sans-serif"),
             x=0.01,
             xanchor="left",
             y=0.97,
             yanchor="top",
         ),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="sans-serif", color="#CBD5E1", size=11.5),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(family="sans-serif", color="#334155", size=11.5),
         height=altura,
         margin=margen,
     )
     if es_3d:
         eje_3d = dict(
-            gridcolor="#1E293B",
-            zerolinecolor="#334155",
-            showbackground=False,
-            backgroundcolor="rgba(0,0,0,0)",
-            color="#CBD5E1",
+            gridcolor="#CBD5E1",
+            zerolinecolor="#94A3B8",
+            showbackground=True,
+            backgroundcolor="#FFFFFF",
+            color="#0F172A",
         )
         fig.update_layout(scene=dict(xaxis=eje_3d, yaxis=eje_3d, zaxis=eje_3d))
     else:
         fig.update_xaxes(
             showgrid=True,
-            gridcolor="#1E293B",
-            zerolinecolor="#334155",
+            gridcolor="#CBD5E1",
+            zerolinecolor="#94A3B8",
+            color="#0F172A",
             automargin=True,
         )
         fig.update_yaxes(
             showgrid=True,
-            gridcolor="#1E293B",
-            zerolinecolor="#334155",
+            gridcolor="#CBD5E1",
+            zerolinecolor="#94A3B8",
+            color="#0F172A",
             automargin=True,
         )
     return fig

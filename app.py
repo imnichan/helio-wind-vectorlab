@@ -66,6 +66,7 @@ def _aplicar_perfil_regional() -> None:
     if sitio in PERFILES_MEXICO:
         perfil = PERFILES_MEXICO[sitio]
         st.session_state["latitud_sitio"] = float(perfil["latitud"])
+        st.session_state["longitud_sitio"] = float(perfil["longitud"])
         st.session_state["horas_sol_pico"] = float(perfil["hsp"])
         st.session_state["irradiancia_sitio_w_m2"] = float(perfil["irradiancia"])
         st.session_state["eolico_v0"] = float(perfil["viento_base"])
@@ -112,6 +113,20 @@ def _render_sidebar() -> None:
         if not ok_lat:
             st.warning(msg_lat)
 
+        # Longitud geográfica (°): sincronizada con el perfil regional y el marcador del mapa
+        lon = st.number_input(
+            "Longitud del sitio (°)",
+            min_value=-180.0,
+            max_value=180.0,
+            step=0.5,
+            key="longitud_sitio",
+            on_change=marcar_perfil_personalizado,
+            help="Coordenada de longitud geográfica del sitio; actualiza el marcador activo en el mapa de México.",
+        )
+        _, ok_lon, msg_lon = validar_rango(lon, -180.0, 180.0, "Longitud")
+        if not ok_lon:
+            st.warning(msg_lon)
+
         # Horas Sol Pico (h/día): multiplica la potencia integrada en energia.py
         st.slider(
             "Horas Sol Pico (h/día)",
@@ -143,8 +158,8 @@ def _render_sidebar() -> None:
 
         with st.expander("¿Para qué sirven estos parámetros?", expanded=False):
             st.markdown(
-                "- **Perfil Regional:** Sincroniza latitud, HSP, irradiancia y viento base `v₀` del sitio.\n"
-                "- **Latitud (°):** Define la inclinación solar óptima en **Solar**.\n"
+                "- **Perfil Regional:** Sincroniza latitud, longitud, HSP, irradiancia y viento base `v₀` del sitio.\n"
+                "- **Latitud y Longitud (°):** Definen la inclinación solar óptima en **Solar** y la ubicación activa en el mapa.\n"
                 "- **Horas Sol Pico (h/día):** Escala la generación diaria y mensual en **Energía**.\n"
                 "- **Consumo y Tarifa:** Calculan cobertura, ahorro y excedentes en **Impacto**."
             )
@@ -156,15 +171,17 @@ def _render_sidebar() -> None:
 # ==============================================================================
 # --- 3. Mapa Interactivo de Potencial en México (Plotly) ---
 # ==============================================================================
-def _crear_mapa_mexico(sitio_actual: str) -> go.Figure:
+def _crear_mapa_mexico(sitio_actual: str, lat_actual: float, lon_actual: float) -> go.Figure:
     """Construye un mapa geográfico interactivo de las estaciones de `PERFILES_MEXICO`.
 
     Args:
         sitio_actual (str): Nombre de la ciudad seleccionada o `'Personalizado'`.
+        lat_actual (float): Latitud activa del sitio (grados °).
+        lon_actual (float): Longitud activa del sitio (grados °).
 
     Returns:
         go.Figure: Mapa Plotly `go.Scattergeo` centrado en México (`[14, 33]` lat,
-        `[-118, -86]` lon) coloreado por irradiancia y con tooltip informativo.
+        `[-118, -86]` lon) con fondo blanco, coloreado por irradiancia y marcador activo.
     """
     ciudades = list(PERFILES_MEXICO.keys())
     lats = [PERFILES_MEXICO[c]["latitud"] for c in ciudades]
@@ -175,12 +192,13 @@ def _crear_mapa_mexico(sitio_actual: str) -> go.Figure:
 
     # Tamaño proporcional a la combinación de recurso solar (HSP) y eólico (v₀)
     tamanos = [12 + 1.6 * (h + v * 0.5) for h, v in zip(hsps, vientos)]
-    # Etiquetas breves sobre el mapa y posiciones diferenciadas en el Istmo/Chiapas para evitar encimes
+    # Etiquetas breves sobre el mapa y posiciones diferenciadas en Chiapas/Istmo para evitar encimes
     etiquetas_mapa = [c.split(",")[0] for c in ciudades]
     posiciones_mapa = {
         "La Ventosa, Oaxaca": "top left",
         "Arriaga, Chiapas": "bottom center",
         "Tuxtla Gutiérrez, Chiapas": "top right",
+        "Suchiapa, Chiapas": "bottom right",
         "Ciudad de México": "bottom left",
         "Guadalajara, Jalisco": "top left",
         "Monterrey, Nuevo León": "top right",
@@ -199,13 +217,13 @@ def _crear_mapa_mexico(sitio_actual: str) -> go.Figure:
             customdata=customdata,
             mode="markers+text",
             textposition=textpositions,
-            textfont=dict(size=10, color="#F1F5F9"),
+            textfont=dict(size=10, color="#0F172A"),
             marker=dict(
                 size=tamanos,
                 color=irrs,
                 colorscale=[[0.0, "#FDE68A"], [0.5, "#F59E0B"], [1.0, "#B45309"]],
                 colorbar=dict(title="W/m²", thickness=12, len=0.75),
-                line=dict(color="#0B1120", width=1.5),
+                line=dict(color="#FFFFFF", width=1.5),
                 opacity=0.92,
             ),
             hovertemplate=(
@@ -220,24 +238,29 @@ def _crear_mapa_mexico(sitio_actual: str) -> go.Figure:
         )
     )
 
-    # Anillo de resaltado para el sitio actualmente activo en la simulación
-    if sitio_actual in PERFILES_MEXICO:
-        p_act = PERFILES_MEXICO[sitio_actual]
-        fig.add_trace(
-            go.Scattergeo(
-                lat=[p_act["latitud"]],
-                lon=[p_act["longitud"]],
-                mode="markers",
-                marker=dict(
-                    size=26,
-                    color="rgba(6, 182, 212, 0.18)",
-                    line=dict(color="#06B6D4", width=2.5),
-                ),
-                hoverinfo="skip",
-                name=f"Seleccionado: {sitio_actual}",
-                showlegend=False,
-            )
+    # Anillo de resaltado para la ubicación actualmente activa (preset o personalizada)
+    fig.add_trace(
+        go.Scattergeo(
+            lat=[lat_actual],
+            lon=[lon_actual],
+            mode="markers+text" if sitio_actual == "Personalizado" else "markers",
+            text=["Sitio personalizado"] if sitio_actual == "Personalizado" else None,
+            textposition="top center",
+            textfont=dict(size=10, color="#0284C7"),
+            marker=dict(
+                size=26,
+                color="rgba(2, 132, 199, 0.15)",
+                line=dict(color="#0284C7", width=2.5),
+            ),
+            hovertemplate=(
+                f"<b>Sitio activo: {sitio_actual}</b><br>"
+                f"Latitud: {lat_actual:.3f}°<br>"
+                f"Longitud: {lon_actual:.3f}°<extra></extra>"
+            ),
+            name=f"Seleccionado: {sitio_actual}",
+            showlegend=False,
         )
+    )
 
     aplicar_estilo_plotly(fig, "Potencial Solar y Eólico por Región en México", altura=350, es_3d=False)
     fig.update_layout(
@@ -248,14 +271,14 @@ def _crear_mapa_mexico(sitio_actual: str) -> go.Figure:
             lataxis_range=[14, 33],
             lonaxis_range=[-118, -86],
             showland=True,
-            landcolor="#111827",
+            landcolor="#F1F5F9",
             showocean=True,
-            oceancolor="#0B1120",
+            oceancolor="#FFFFFF",
             showcountries=True,
-            countrycolor="#334155",
+            countrycolor="#64748B",
             showsubunits=True,
-            subunitcolor="#1E293B",
-            bgcolor="rgba(0,0,0,0)",
+            subunitcolor="#CBD5E1",
+            bgcolor="#FFFFFF",
         ),
     )
     return fig
@@ -301,13 +324,15 @@ def main() -> None:
 
     # --- Mapa interactivo regional colapsable (mantiene la vista principal despejada) ---
     sitio_actual = str(st.session_state.get("sitio_seleccionado", "Tuxtla Gutiérrez, Chiapas"))
+    lat_actual = float(st.session_state.get("latitud_sitio", 16.75))
+    lon_actual = float(st.session_state.get("longitud_sitio", -93.12))
     irr_actual = float(st.session_state.get("irradiancia_sitio_w_m2", 960.0))
     v0_actual = float(st.session_state.get("eolico_v0", 3.9))
     with st.expander(
-        f"Mapa interactivo de irradiancia y potencial en México — Sitio activo: {sitio_actual} ({irr_actual:.0f} W/m², v₀ = {v0_actual:.1f} m/s)",
+        f"Mapa interactivo de irradiancia y potencial en México — Sitio activo: {sitio_actual} ({lat_actual:.2f}°, {lon_actual:.2f}° · {irr_actual:.0f} W/m², v₀ = {v0_actual:.1f} m/s)",
         expanded=False,
     ):
-        st.plotly_chart(_crear_mapa_mexico(sitio_actual), width="stretch")
+        st.plotly_chart(_crear_mapa_mexico(sitio_actual, lat_actual, lon_actual), width="stretch")
 
     # --- Navegación segmentada entre módulos (sin recargar la página) ---
     # Al renderizarse los 5 bloques en el mismo ciclo de ejecución, los resultados

@@ -329,8 +329,8 @@ def render() -> None:
                     mode="markers+text",
                     text=["Actual", "Óptimo"],
                     textposition=pos_texto,
-                    textfont=dict(color="#F1F5F9"),
-                    marker=dict(size=10, color=["#06B6D4", "#FFFFFF"], line=dict(color="#0B1120", width=2)),
+                    textfont=dict(color="#0F172A"),
+                    marker=dict(size=10, color=["#0284C7", "#FFFFFF"], line=dict(color="#0F172A", width=2)),
                     showlegend=False,
                 )
             )

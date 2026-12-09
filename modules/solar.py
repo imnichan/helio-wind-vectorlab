@@ -29,6 +29,7 @@ import sympy as sp
 
 from .utils import (
     CONSTANTES_FISICAS,
+    TECNOLOGIAS_PANEL,
     aplicar_estilo_plotly,
     mostrar_ficha_tecnica,
     mostrar_tarjeta_matematica,
@@ -112,6 +113,7 @@ def calcular_potencia_y_gradiente(
     beta_sol_deg: float,
     gamma_sol_deg: float,
     area_m2: float,
+    p_nom_stc_kw: float | None = None,
 ) -> Tuple[float, float, Tuple[float, float]]:
     """Calcula la potencia solar instantánea y las componentes del vector gradiente ∇P.
 
@@ -121,6 +123,8 @@ def calcular_potencia_y_gradiente(
         beta_sol_deg (float): Inclinación cenital óptima del Sol en grados (°).
         gamma_sol_deg (float): Azimut solar simulado en grados (°).
         area_m2 (float): Superficie total del arreglo fotovoltaico (m²).
+        p_nom_stc_kw (float | None): Capacidad nominal instalada bajo STC (kWp). Si se
+            omite, se calcula a partir de `area_m2` y la eficiencia base.
 
     Returns:
         Tuple[float, float, Tuple[float, float]]:
@@ -129,22 +133,27 @@ def calcular_potencia_y_gradiente(
             - `(grad_beta, grad_gamma)` (Tuple[float, float]): Componentes de ∇P en kW/grado.
 
     Ecuación matemática implementada:
-        P_pico = (I_STC · A · η) / 1000
+        P_pico = P_nom,STC · (I_sitio / I_STC)
         P(β, γ) = P_pico · max(0, n̂ · ŝ)
         ∂P/∂β_deg = (π/180) · ∂P/∂β_rad ;  ∂P/∂γ_deg = (π/180) · ∂P/∂γ_rad
     """
     modelo = _construir_modelo_simbolico_solar()
 
-    # Potencia pico nominal bajo la irradiancia regional activa (por defecto STC 1000 W/m²) y eficiencia del 20%
+    # Potencia pico efectiva bajo la irradiancia regional activa (STC = 1000 W/m²)
     irradiancia_ref = float(
         st.session_state.get("irradiancia_sitio_w_m2", CONSTANTES_FISICAS["IRRADIANCIA_STC_W_M2"])
     )
-    p_pico_kw = (
-        irradiancia_ref
-        * area_m2
-        * CONSTANTES_FISICAS["EFICIENCIA_SOLAR_BASE"]
-        / 1000.0
-    )
+    if p_nom_stc_kw is not None:
+        p_pico_kw = float(p_nom_stc_kw) * (
+            irradiancia_ref / CONSTANTES_FISICAS["IRRADIANCIA_STC_W_M2"]
+        )
+    else:
+        p_pico_kw = (
+            irradiancia_ref
+            * area_m2
+            * CONSTANTES_FISICAS["EFICIENCIA_SOLAR_BASE"]
+            / 1000.0
+        )
 
     # Conversión de grados a radianes para evaluar las funciones trigonométricas de SymPy
     b, g = np.deg2rad(beta_deg), np.deg2rad(gamma_deg)
@@ -287,9 +296,9 @@ def _crear_figura_panel_3d(
             font=dict(size=11),
         ),
         scene=dict(
-            xaxis=dict(title="Este-Oeste (X)", range=[-1.6, 1.6], backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(title="Norte-Sur (Y)", range=[-1.6, 1.6], backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(title="Altura (Z)", range=[0, 2.3], backgroundcolor="rgba(0,0,0,0)"),
+            xaxis=dict(title="Este-Oeste (X)", range=[-1.6, 1.6], backgroundcolor="#FFFFFF"),
+            yaxis=dict(title="Norte-Sur (Y)", range=[-1.6, 1.6], backgroundcolor="#FFFFFF"),
+            zaxis=dict(title="Altura (Z)", range=[0, 2.3], backgroundcolor="#FFFFFF"),
             aspectmode="cube",
         ),
         scene_camera=dict(eye=dict(x=1.6, y=1.6, z=1.1)),
@@ -303,6 +312,7 @@ def _crear_figura_superficie_potencia(
     beta_sol_deg: float,
     gamma_sol_deg: float,
     area_m2: float,
+    p_nom_stc_kw: float | None = None,
 ) -> go.Figure:
     """Genera la superficie escalar 3D P(β, γ) marcando el punto actual y el óptimo.
 
@@ -312,6 +322,7 @@ def _crear_figura_superficie_potencia(
         beta_sol_deg (float): Inclinación solar óptima (grados °).
         gamma_sol_deg (float): Azimut solar simulado (grados °).
         area_m2 (float): Área del arreglo fotovoltaico (m²).
+        p_nom_stc_kw (float | None): Capacidad nominal instalada bajo STC (kWp).
 
     Returns:
         go.Figure: Gráfica de superficie `go.Surface` sobre el dominio
@@ -321,12 +332,17 @@ def _crear_figura_superficie_potencia(
     irradiancia_ref = float(
         st.session_state.get("irradiancia_sitio_w_m2", CONSTANTES_FISICAS["IRRADIANCIA_STC_W_M2"])
     )
-    p_pico_kw = (
-        irradiancia_ref
-        * area_m2
-        * CONSTANTES_FISICAS["EFICIENCIA_SOLAR_BASE"]
-        / 1000.0
-    )
+    if p_nom_stc_kw is not None:
+        p_pico_kw = float(p_nom_stc_kw) * (
+            irradiancia_ref / CONSTANTES_FISICAS["IRRADIANCIA_STC_W_M2"]
+        )
+    else:
+        p_pico_kw = (
+            irradiancia_ref
+            * area_m2
+            * CONSTANTES_FISICAS["EFICIENCIA_SOLAR_BASE"]
+            / 1000.0
+        )
 
     # Malla paramétrica de inclinaciones β ∈ [0°, 90°] y azimuts γ ∈ [-180°, 180°]
     betas = np.linspace(0, 90, 46)
@@ -338,10 +354,10 @@ def _crear_figura_superficie_potencia(
     P_malla = p_pico_kw * np.maximum(0.0, cos_malla)
 
     p_actual, _, _ = calcular_potencia_y_gradiente(
-        beta_deg, gamma_deg, beta_sol_deg, gamma_sol_deg, area_m2
+        beta_deg, gamma_deg, beta_sol_deg, gamma_sol_deg, area_m2, p_nom_stc_kw=p_nom_stc_kw
     )
     p_opt, _, _ = calcular_potencia_y_gradiente(
-        beta_sol_deg, gamma_sol_deg, beta_sol_deg, gamma_sol_deg, area_m2
+        beta_sol_deg, gamma_sol_deg, beta_sol_deg, gamma_sol_deg, area_m2, p_nom_stc_kw=p_nom_stc_kw
     )
 
     fig = go.Figure()
@@ -364,7 +380,7 @@ def _crear_figura_superficie_potencia(
             y=[gamma_deg],
             z=[p_actual + 0.03],
             mode="markers",
-            marker=dict(size=7, color="#22D3EE"),
+            marker=dict(size=7, color="#0284C7"),
             name="Actual",
         )
     )
@@ -376,7 +392,7 @@ def _crear_figura_superficie_potencia(
             y=[gamma_sol_deg],
             z=[p_opt + 0.04],
             mode="markers",
-            marker=dict(size=7, color="#10B981", symbol="diamond"),
+            marker=dict(size=7, color="#059669", symbol="diamond"),
             name="Óptimo (∇P = 0)",
         )
     )
@@ -395,9 +411,9 @@ def _crear_figura_superficie_potencia(
         scene=dict(
             aspectmode="manual",
             aspectratio=dict(x=1.0, y=1.05, z=0.82),
-            xaxis=dict(title="Inclinación β (°)", backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(title="Azimut γ (°)", backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(title="Potencia (kW)", backgroundcolor="rgba(0,0,0,0)"),
+            xaxis=dict(title="Inclinación β (°)", backgroundcolor="#FFFFFF"),
+            yaxis=dict(title="Azimut γ (°)", backgroundcolor="#FFFFFF"),
+            zaxis=dict(title="Potencia (kW)", backgroundcolor="#FFFFFF"),
         ),
         scene_camera=dict(eye=dict(x=1.85, y=-1.85, z=1.25)),
     )
@@ -407,6 +423,20 @@ def _crear_figura_superficie_potencia(
 # ==============================================================================
 # --- 3. Controles e Interfaz en Tiempo Real ---
 # ==============================================================================
+def _sincronizar_potencia_desde_vi() -> None:
+    """Recalcula P = V · I cuando el usuario modifica voltaje o corriente."""
+    v = float(st.session_state.get("solar_voltaje_v", 41.5))
+    i = float(st.session_state.get("solar_corriente_a", 10.84))
+    st.session_state["solar_potencia_panel_w"] = float(np.clip(round(v * i, 1), 50.0, 1000.0))
+
+
+def _sincronizar_corriente_desde_p() -> None:
+    """Ajusta la corriente I = P / V para preservar consistencia física P = V · I."""
+    p = float(st.session_state.get("solar_potencia_panel_w", 450.0))
+    v = max(float(st.session_state.get("solar_voltaje_v", 41.5)), 1.0)
+    st.session_state["solar_corriente_a"] = float(np.clip(round(p / v, 2), 0.5, 30.0))
+
+
 def _aplicar_orientacion_optima(beta_opt: float, gamma_opt: float) -> None:
     """Callback del botón óptimo para alinear el panel con el vector solar (∇P = 0).
 
@@ -473,13 +503,6 @@ def render() -> None:
                 key="solar_azimut",
                 help="0° = Sur geográfico, -90° = Este, +90° = Oeste.",
             )
-            area_m2 = st.slider(
-                "Área del arreglo (m²)",
-                min_value=2.0,
-                max_value=60.0,
-                step=1.0,
-                key="solar_area_m2",
-            )
             azimut_solar = st.slider(
                 "Azimut solar simulado (°)",
                 min_value=-90.0,
@@ -496,13 +519,82 @@ def render() -> None:
                 type="primary",
             )
 
+            st.divider()
+            st.markdown('<div class="section-kicker">Arreglo Fotovoltaico</div>', unsafe_allow_html=True)
+            tipo_panel = st.selectbox(
+                "Tipo de panel",
+                options=list(TECNOLOGIAS_PANEL.keys()),
+                key="solar_tipo_panel",
+                help="Define la eficiencia nominal y el factor de rendimiento de la tecnología.",
+            )
+            num_paneles = int(
+                st.number_input(
+                    "Cantidad de paneles (N)",
+                    min_value=1,
+                    max_value=200,
+                    step=1,
+                    key="solar_num_paneles",
+                    help="Número entero positivo de módulos instalados en el arreglo.",
+                )
+            )
+            potencia_panel_w = float(
+                st.number_input(
+                    "Potencia nominal por panel (W)",
+                    min_value=50.0,
+                    max_value=1000.0,
+                    step=10.0,
+                    key="solar_potencia_panel_w",
+                    on_change=_sincronizar_corriente_desde_p,
+                    help="Potencia nominal STC por módulo (P = V · I).",
+                )
+            )
+            c_v, c_i = st.columns(2)
+            with c_v:
+                voltaje_v = float(
+                    st.number_input(
+                        "Voltaje (V)",
+                        min_value=10.0,
+                        max_value=100.0,
+                        step=0.5,
+                        key="solar_voltaje_v",
+                        on_change=_sincronizar_potencia_desde_vi,
+                    )
+                )
+            with c_i:
+                corriente_a = float(
+                    st.number_input(
+                        "Corriente (A)",
+                        min_value=0.5,
+                        max_value=30.0,
+                        step=0.1,
+                        key="solar_corriente_a",
+                        on_change=_sincronizar_potencia_desde_vi,
+                    )
+                )
+
+            spec_tec = TECNOLOGIAS_PANEL[tipo_panel]
+            eficiencia_tec = float(spec_tec["eficiencia"])
+            factor_tec = float(spec_tec["factor_rendimiento"])
+            potencia_vi_w = voltaje_v * corriente_a
+            p_nom_stc_kw = (num_paneles * potencia_panel_w * factor_tec) / 1000.0
+            area_m2 = round((num_paneles * potencia_panel_w) / (1000.0 * eficiencia_tec), 2)
+
+            st.caption(
+                f"Consistencia: V·I = {potencia_vi_w:.1f} W · η = {eficiencia_tec * 100:.0f}% "
+                f"(f = {factor_tec:.2f}) · Capacidad = {p_nom_stc_kw:.2f} kWp · Área = {area_m2:.2f} m²"
+            )
+
     # --- Cálculo del gradiente y publicación hacia el Módulo de Energía ---
     potencia_kw, factor_cos, (grad_b, grad_g) = calcular_potencia_y_gradiente(
-        beta_deg, gamma_deg, beta_sol_opt, azimut_solar, area_m2
+        beta_deg, gamma_deg, beta_sol_opt, azimut_solar, area_m2, p_nom_stc_kw=p_nom_stc_kw
     )
 
-    # Guardamos en session_state el factor de orientación para que energia.py
-    # integre la irradiancia efectiva en kWh/día y kWh/mes.
+    # Guardamos en session_state las características del arreglo y el factor de orientación
+    # para que energia.py integre la irradiancia efectiva en kWh/día y kWh/mes.
+    st.session_state["solar_eficiencia_panel"] = eficiencia_tec
+    st.session_state["solar_factor_tecnologia"] = factor_tec
+    st.session_state["solar_potencia_pico_kw"] = p_nom_stc_kw
+    st.session_state["solar_area_m2"] = area_m2
     st.session_state["solar_factor_orientacion"] = factor_cos
     st.session_state["solar_potencia_actual_kw"] = potencia_kw
 
@@ -525,7 +617,7 @@ def render() -> None:
             with st.container(border=True):
                 st.plotly_chart(
                     _crear_figura_superficie_potencia(
-                        beta_deg, gamma_deg, beta_sol_opt, azimut_solar, area_m2
+                        beta_deg, gamma_deg, beta_sol_opt, azimut_solar, area_m2, p_nom_stc_kw=p_nom_stc_kw
                     ),
                     width="stretch",
                 )

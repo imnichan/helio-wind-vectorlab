@@ -1,0 +1,472 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish, es-nodecimaldot, english]{babel}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage[section]{placeins}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\emergencystretch 3em
+
+% Garantiza etiquetas "Tabla" y "Figura" en español
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+
+\begin{document}
+\selectlanguage{spanish}
+\decimalpoint
+
+% ==============================================================================
+% PORTADA FORMAL (Página independiente sin numeración)
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        % Logotipos alineados en la parte superior
+        \begin{minipage}[c]{0.45\textwidth}
+            \centering
+            \includegraphics[height=2.2cm, keepaspectratio]{figures/logo.png}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[c]{0.45\textwidth}
+            \centering
+            \includegraphics[height=2.2cm, keepaspectratio]{figures/team_logo.png}
+        \end{minipage}
+
+        \vspace{0.8cm}
+        {\large \textbf{UNIVERSIDAD POLITÉCNICA DE CHIAPAS}}\\[0.25em]
+        {\normalsize Ingeniería en Tecnologías de la Información e Innovación Digital}\\[0.2em]
+        {\small 4.º Cuatrimestre --- Período Septiembre--Diciembre 2026}
+
+        \vspace{0.5cm}
+        \rule{\textwidth}{1.2pt}
+        \vspace{0.4cm}
+
+        {\small \textbf{CÁLCULO VECTORIAL (CÁLCULO DE VARIAS VARIABLES) --- EXAMEN EXTRAORDINARIO}}
+
+        \vspace{0.45cm}
+        {\Large \textbf{Helio-Wind VectorLab: Simulador Web Interactivo de Cálculo Vectorial aplicado a Sistemas de Generación Distribuidos}}
+
+        \vspace{0.3cm}
+        {\normalsize \textit{Helio-Wind VectorLab: Interactive Web Simulator of Vector Calculus Applied to Distributed Generation Systems}}
+
+        \vspace{0.35cm}
+        \rule{\textwidth}{1.2pt}
+    \end{center}
+
+    \vspace{0.55cm}
+    \begin{center}
+        {\normalsize \textbf{Docente:} Dr. Alonso Guadalupe Hernández Mendoza}\\[0.35em]
+        {\normalsize \textbf{Equipo de Desarrollo:} Nabla Chiapas}
+    \end{center}
+
+    \vspace{0.35cm}
+    \begin{center}
+    \small
+    \begin{tabularx}{0.96\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}c>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Integrante} & \textbf{Matrícula} & \textbf{Correo Institucional} \\
+        \midrule
+        Carlos Alberto Lázaro & 253457 & \texttt{253457@it2id.upchiapas.edu.mx} \\
+        Agustín Mauricio Gómez & 253404 & \texttt{253404@it2id.upchiapas.edu.mx} \\
+        José Damián Anzueto & 253732 & \texttt{253732@it2id.upchiapas.edu.mx} \\
+        Joseph Emiliano Ovando & 253446 & \texttt{253446@it2id.upchiapas.edu.mx} \\
+        Carlos Mario Muñoz & 253687 & \texttt{253687@it2id.upchiapas.edu.mx} \\
+        Alexander Arroyo Ruiz$^{*}$ & 253426 & \texttt{253426@it2id.upchiapas.edu.mx} \\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+
+    \vfill
+    \begin{center}
+        \rule{0.75\textwidth}{0.5pt}\\[0.4em]
+        {\small \textbf{Enlace en producción:} \url{https://helio-wind.duckdns.org}}\\[0.3em]
+        {\small Suchiapa, Chiapas, México --- Diciembre de 2026}
+    \end{center}
+\end{titlepage}
+
+% Reinicia la numeración en 1 en la primera página de contenido técnico
+\setcounter{page}{1}
+
+% ==============================================================================
+% 1. TÍTULO BILINGÜE Y ENCABEZADO DEL ARTÍCULO
+% ==============================================================================
+\begin{center}
+    {\Large \textbf{Helio-Wind VectorLab: Simulador Web Interactivo de Cálculo Vectorial aplicado a Sistemas de Generación Distribuidos}}
+
+    \vspace{0.35em}
+    {\large \textit{Helio-Wind VectorLab: Interactive Web Simulator of Vector Calculus Applied to Distributed Generation Systems}}
+
+    \vspace{0.8em}
+
+    % ==========================================================================
+    % 2. AUTORES Y ADSCRIPCIÓN (Equipo Nabla Chiapas)
+    % ==========================================================================
+    \textbf{Carlos Alberto Lázaro}$^{1}$ (253457),
+    \textbf{Agustín Mauricio Gómez}$^{1}$ (253404),
+    \textbf{José Damián Anzueto}$^{1}$ (253732),\\
+    \textbf{Joseph Emiliano Ovando}$^{1}$ (253446),
+    \textbf{Carlos Mario Muñoz}$^{1}$ (253687),
+    \textbf{Alexander Arroyo Ruiz}$^{1,*}$ (253426)
+
+    \vspace{0.4em}
+    {\small
+    $^{1}$Universidad Politécnica de Chiapas, Ingeniería en Tecnologías de la Información e Innovación Digital (4.º Cuatrimestre).\\
+    $^{*}$Autor de correspondencia: \texttt{253426@it2id.upchiapas.edu.mx}
+    }
+\end{center}
+
+\vspace{0.3em}
+\hrule
+\vspace{0.5em}
+
+% ==============================================================================
+% 3. RESUMEN Y ABSTRACT (En pasado simple; palabras clave sin repeticiones)
+% ==============================================================================
+\textbf{Resumen}
+
+Se diseñó, implementó y desplegó \textit{Helio-Wind VectorLab}, una plataforma web interactiva destinada al análisis matemático de sistemas híbridos de generación distribuida (fotovoltaico y eólico) mediante herramientas formales de cálculo de varias variables. El proyecto se estructuró en cinco módulos desacoplados desarrollados con \textit{Python}, \textit{Streamlit}, \textit{SymPy}, \textit{NumPy}, \textit{SciPy}, \textit{Plotly} y \textit{Matplotlib}. Se calculó analíticamente el gradiente de potencia solar para orientar arreglos fotovoltaicos configurables por tecnología (monocristalino, policristalino y silicio amorfo), voltaje, corriente y número de paneles en tres dimensiones; se modeló un campo vectorial bidimensional de viento con divergencia y rotacional simbólicos para detectar zonas aptas de instalación; se construyó un aerogenerador paramétrico animado en \textit{SVG} y \textit{CSS} que reaccionó en tiempo real a la rapidez local; y se integró la irradiancia superficial junto con las pérdidas resistivas en cableado mediante cuadratura doble e integral de línea. Adicionalmente, se incorporaron nueve perfiles climáticos reales de México con énfasis en Tuxtla Gutiérrez, Arriaga y Suchiapa, Chiapas, habilitando la edición de latitud y longitud conectada al mapa nacional sobre un tema claro de alto contraste con fondo blanco en todas las gráficas. La aplicación se validó mediante pruebas automatizadas con \textit{AppTest} sin errores ni advertencias y se publicó en la nube de \textit{Oracle Cloud Infrastructure} bajo protocolo \textit{HTTPS}. Los resultados demostraron diferencias cúbicas de hasta $17.15\times$ en densidad de potencia cinética entre corredores eólicos y zonas urbanas moderadas, así como una variación lineal directa en generación fotovoltaica al escalar la capacidad y tecnología del arreglo.
+
+\textbf{Palabras clave:} Energías renovables; Optimización angular; Flujos atmosféricos; Modelado computacional; Telemetría digital.
+
+\vspace{0.35em}
+\selectlanguage{english}
+\textbf{Abstract}
+
+\textit{Helio-Wind VectorLab}, an interactive web platform aimed at the mathematical analysis of hybrid solar--wind power setups through formal multivariable methods, was designed, implemented, and deployed. The software architecture was organized into five decoupled modules built with \textit{Python}, \textit{Streamlit}, \textit{SymPy}, \textit{NumPy}, \textit{SciPy}, \textit{Plotly}, and \textit{Matplotlib}. The solar power gradient was analytically derived to orient photovoltaic arrays configurable by technology (monocrystalline, polycrystalline, and amorphous silicon), voltage, current, and panel count in three dimensions; a two-dimensional wind vector field was modeled alongside symbolic divergence and curl operators to identify suitable turbine sites; a parametric animated \textit{SVG} and \textit{CSS} wind turbine responded in real time to local speed; and surface irradiance as well as resistive cable losses were evaluated through double and line integration. Furthermore, nine regional climatic profiles across Mexico were incorporated, highlighting Tuxtla Gutiérrez, Arriaga, and Suchiapa in Chiapas, enabling editable latitude and longitude coordinates linked to the national map under a high-contrast light theme with white chart backgrounds. Automated checks executed with \textit{AppTest} ran across all five tabs with zero exceptions or warnings, and the service was deployed on \textit{Oracle Cloud Infrastructure} over \textit{HTTPS}. Observed outcomes confirmed cubic power density gains up to $17.15\times$ between high-wind corridors and moderate urban locations, as well as consistent photovoltaic scaling across panel technologies.
+
+\textbf{Keywords:} Renewable energy; Angular optimization; Atmospheric flows; Numerical quadrature; Digital telemetry.
+\selectlanguage{spanish}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.6em}
+
+% ==============================================================================
+% 4. CUERPO DEL DOCUMENTO
+% ==============================================================================
+\Needspace{6\baselineskip}
+\section{Introducción}
+
+La transición hacia esquemas de generación distribuida exige herramientas computacionales capaces de cuantificar simultáneamente el aprovechamiento de fuentes limpias y las restricciones físicas del entorno geográfico [1, 2, 5]. En regiones de alta diversidad climática como el estado de Chiapas, México, coexisten zonas urbanas y académicas con elevado recurso solar ---como Tuxtla Gutiérrez y Suchiapa--- y corredores eólicos de gran intensidad en la transición hacia el Istmo de Tehuantepec ---como Arriaga y la vecina estación de La Ventosa, Oaxaca--- [3]. En la enseñanza universitaria de las ingenierías, conceptos fundamentales del cálculo vectorial como el gradiente, la divergencia, el rotacional y las integrales múltiples o de línea suelen estudiarse de manera abstracta y aislada, lo cual dificulta su vinculación directa con problemas reales de diseño energético [4, 15].
+
+Con el propósito de cerrar esta brecha entre la teoría matemática y la ingeniería aplicada, el equipo Nabla Chiapas desarrolló \textit{Helio-Wind VectorLab}, un simulador web de código abierto orientado a la docencia y evaluación preliminar de microrredes híbridas solar--eólicas. El objetivo general del proyecto consistió en integrar modelos simbólicos y numéricos en tiempo real dentro de una interfaz \textit{responsive} accesible desde computadora y dispositivos móviles, sin necesidad de recargar la página ante cambios paramétricos.
+
+El alcance del simulador abarca cinco etapas interconectadas mediante memoria de sesión compartida: (1) optimización angular fotovoltaica mediante el vector gradiente $\nabla P(\beta,\gamma)$; (2) representación de un campo vectorial de velocidades $\vec{V}(x,y)$, energía cinética específica y visualización animada de una turbina eólica; (3) cálculo simbólico-numérico de divergencia $\nabla\cdot\vec{V}$ y rotacional $(\nabla\times\vec{V})_z$ para delimitar zonas aptas; (4) integración doble de irradiancia superficial e integral de línea de pérdidas en transmisión; y (5) evaluación económica en pesos mexicanos (MXN) y mitigación de dióxido de carbono ($\text{CO}_2$).
+
+\Needspace{6\baselineskip}
+\section{Metodología}
+
+\Needspace{6\baselineskip}
+\subsection{Arquitectura del \textit{software} e interfaz de laboratorio}
+
+La aplicación se construyó sobre el \textit{framework} \textit{Streamlit} utilizando \textit{Python} 3.13 y siguiendo un patrón modular dividido en un punto de entrada (\texttt{app.py}), un módulo transversal de constantes y estado (\texttt{modules/\allowbreak utils.py}) y cinco submódulos independientes en la carpeta \texttt{modules/}. La Tabla~\ref{tab:arquitectura} resume la correspondencia entre cada módulo, los conceptos matemáticos abordados y las librerías empleadas.
+
+\begin{table}[htbp]
+\centering
+\caption{Mapeo modular de conceptos de cálculo vectorial, ecuaciones y librerías implementadas.}
+\label{tab:arquitectura}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Módulo} & \textbf{Conceptos vectoriales} & \textbf{Ecuación gobernante} & \textbf{Librerías / Motor} \\
+\midrule
+\footnotesize\texttt{solar.py} & Producto escalar en $\mathbb{R}^3$ y vector gradiente $\nabla P$ & $\displaystyle P = P_{\text{pico}}\operatorname{máx}(0,\hat{n}\cdot\hat{s})$ & \textit{SymPy}, \textit{NumPy}, \textit{Plotly} (\textit{Mesh3d}, \textit{Surface}) \\
+\addlinespace[4pt]
+\footnotesize\texttt{eolico\_campo.py} & Campo vectorial $\vec{V}(x,y)$, rapidez y líneas de flujo & $\displaystyle \vec{V} = (V_x, V_y),\;\; e_c = \frac{1}{2}\|\vec{V}\|^2$ & \textit{SymPy}, \textit{Matplotlib}, \textit{SVG}/\textit{CSS} (\texttt{st.iframe}) \\
+\addlinespace[4pt]
+\footnotesize\texttt{eolico\_operadores.py} & Divergencia y rotacional en $\mathbb{R}^2$ & $\displaystyle \nabla\cdot\vec{V},\;\; (\nabla\times\vec{V})_z$ & \textit{SymPy}, \textit{NumPy}, \textit{Plotly} (\textit{Heatmap}) \\
+\addlinespace[4pt]
+\footnotesize\texttt{energia.py} & Integral doble e integral de línea & $\displaystyle \iint_R I\,dA,\;\; \int_C \vec{F}_{\text{pérd}}\cdot d\vec{r}$ & \textit{SciPy} (\texttt{dblquad}, \texttt{quad}), \textit{SymPy}, \textit{Plotly} \\
+\addlinespace[4pt]
+\footnotesize\texttt{impacto.py} & Balance neto, ahorro y emisiones evitadas & $\displaystyle E_{\text{neta}} = E_{\text{sol}}+E_{\text{eol}}-E_{\text{pérd}}$ & \textit{NumPy}, \textit{Plotly} (\textit{Bar}, \textit{Scatter}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La sincronización en tiempo real entre módulos se resolvió mediante el diccionario compartido \texttt{st.session\_\allowbreak state} definido en \texttt{inicializar\_\allowbreak estado()} [8]. Al modificar un parámetro global en la barra lateral ---como la ciudad del diccionario \texttt{PERFILES\_\allowbreak MEXICO} (que incluye Tuxtla Gutiérrez, Arriaga y Suchiapa, Chiapas), la latitud o la longitud editable del sitio, las Horas Sol Pico (HSP), el consumo mensual o la tarifa eléctrica--- o al ajustar un deslizador específico, \textit{Streamlit} ejecuta el flujo de actualización reactiva propagando los cambios desde la generación instantánea hacia las integrales y el balance económico. En particular, al editar manualmente la latitud o la longitud del sitio (\texttt{latitud\_\allowbreak sitio}, \texttt{longitud\_\allowbreak sitio}), el selector regional cambia automáticamente a \texttt{"Personalizado"} y actualiza en vivo el marcador activo sobre el mapa geográfico \textit{Scattergeo} [14]. Asimismo, las derivadas simbólicas en \textit{SymPy} se encapsularon con el decorador \texttt{@st.cache\_\allowbreak resource} para compilarlas una sola vez mediante \texttt{sp.lambdify} y evitar latencia en las interacciones [9, 10].
+
+La interfaz visual adoptó una estética clara de laboratorio de ingeniería de alto contraste configurada en \texttt{.streamlit/\allowbreak config.toml} (\texttt{base = "light"}, fondo principal \texttt{\#F8FAFC}, contenedores \texttt{\#FFFFFF}, texto \texttt{\#0F172A} y acento azul \texttt{\#0284C7}) junto con reglas \textit{CSS} en \texttt{assets/\allowbreak styles.css} que añaden una cuadrícula sutil tipo \textit{blueprint}, tipografía monoespaciada en métricas y consultas \texttt{@media (max-width: 768px)} para asegurar legibilidad en teléfonos móviles sin desbordamiento horizontal. Todas las gráficas de \textit{Plotly} (\texttt{template="plotly\_white"}), las escenas 3D, las figuras de \textit{Matplotlib}, el diagrama animado en \textit{SVG} y el mapa \textit{Scattergeo} utilizan fondo blanco puro (\texttt{\#FFFFFF}) con ejes, rejillas (\texttt{\#CBD5E1}) y leyendas en tonos oscuros legibles, optimizando tanto la lectura en pantalla como la impresión de reportes académicos [13, 14].
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{Módulo 1: Optimización solar mediante el vector gradiente}
+
+En \texttt{modules/\allowbreak solar.py}, la orientación del arreglo fotovoltaico se parametriza mediante el ángulo de inclinación respecto a la horizontal $\beta \in [0^\circ, 90^\circ]$ y el ángulo azimutal $\gamma \in [-180^\circ, 180^\circ]$. De manera análoga, la posición aparente del Sol queda descrita por $(\beta_s, \gamma_s)$, donde $\beta_s$ se aproxima a partir de la latitud geográfica del sitio. Expresando ambos vectores unitarios en coordenadas esféricas en $\mathbb{R}^3$ [4, 15]:
+\begin{equation}
+\hat{n}(\beta,\gamma) = \begin{pmatrix} \sin\beta\sin\gamma \\ \sin\beta\cos\gamma \\ \cos\beta \end{pmatrix}, \qquad
+\hat{s}(\beta_s,\gamma_s) = \begin{pmatrix} \sin\beta_s\sin\gamma_s \\ \sin\beta_s\cos\gamma_s \\ \cos\beta_s \end{pmatrix}
+\label{eq:vectores_solares}
+\end{equation}
+
+Adicionalmente, el módulo incorpora una sección configurable para el **Arreglo Fotovoltaico** donde el usuario selecciona la tecnología del módulo (\texttt{Monocristalino} con $\eta_{\text{tec}} = 21\%$ y factor de rendimiento $f_{\text{tec}} = 1.00$; \texttt{Policristalino} con $\eta_{\text{tec}} = 17\%$ y $f_{\text{tec}} = 0.88$; o silicio \texttt{Amorfo} con $\eta_{\text{tec}} = 10\%$ y $f_{\text{tec}} = 0.65$) [6, 7], la potencia nominal por panel $P_{\text{panel}}$ (en $\text{W}$), el voltaje nominal $V$ (en $\text{V}$) y la corriente nominal $I$ (en $\text{A}$) ---sincronizados bidireccionalmente mediante $P_{\text{panel}} = V \cdot I$---, así como la cantidad de paneles $N \ge 1$ [5]. A partir de la capacidad instalada nominal bajo condiciones estándar ($P_{\text{nom,STC}} = N\,P_{\text{panel}}\,f_{\text{tec}}/1000$ en $\text{kWp}$) y la irradiancia regional de referencia $I_{\text{ref}}$ (en $\text{W/m}^2$), la potencia eléctrica instantánea $P(\beta,\gamma)$ se calcula mediante el producto escalar entre $\hat{n}$ y $\hat{s}$ [1]:
+\begin{equation}
+P(\beta,\gamma) = \left(\frac{N\,(V \cdot I)\,f_{\text{tec}}}{1000}\cdot\frac{I_{\text{ref}}}{1000}\right)\operatorname{máx}\bigl(0,\;\hat{n}(\beta,\gamma)\cdot\hat{s}(\beta_s,\gamma_s)\bigr)
+\label{eq:potencia_solar}
+\end{equation}
+Asimismo, el área activa equivalente del arreglo $A = (N\,P_{\text{panel}}) / (1000\,\eta_{\text{tec}})$ junto con $\eta_{\text{tec}}$ y $f_{\text{tec}}$ se publican en \texttt{st.session\_\allowbreak state} para sincronizar automáticamente el dominio rectangular de integración en \texttt{modules/\allowbreak energia.py} y el balance económico y ambiental en \texttt{modules/\allowbreak impacto.py}.
+
+Para determinar la dirección de máximo incremento de potencia respecto a los ángulos de montaje, \textit{SymPy} deriva simbólicamente las componentes del vector gradiente en la región de incidencia frontal ($\hat{n}\cdot\hat{s} > 0$) aplicando la regla de la cadena para expresarlo en $\text{kW}/^\circ$:
+\begin{equation}
+\nabla P(\beta,\gamma) = \frac{\pi}{180}\left(\frac{\partial P}{\partial \beta},\;\frac{\partial P}{\partial \gamma}\right)
+\label{eq:gradiente_solar}
+\end{equation}
+Cuando $\hat{n} = \hat{s}$, el ángulo de incidencia se anula y se alcanza el punto crítico $\nabla P = \vec{0}$, el cual se selecciona automáticamente mediante el botón de orientación óptima.
+
+\Needspace{6\baselineskip}
+\subsection{Módulo 2A: Campo vectorial del viento, energía cinética y turbina animada}
+
+En \texttt{modules/\allowbreak eolico\_\allowbreak campo.py}, el comportamiento espacial del viento sobre un dominio horizontal de $[-100\text{ m}, 100\text{ m}]^2$ se define simbólicamente como un campo vectorial estacionario $\vec{V}(x,y) = V_x(x,y)\,\hat{i} + V_y(x,y)\,\hat{j}$ que combina un flujo uniforme de velocidad base $v_0$, un término gaussiano de aceleración orográfica (efecto Venturi centrado en $(-25, 15)\text{ m}$) y un vórtice rotacional de intensidad $w_t$ centrado en $(30, -20)\text{ m}$:
+\begin{equation}
+V_x(x,y) = v_0\left(1 + 0.35\,e^{-\frac{(x+25)^2+(y-15)^2}{2500}}\right) - w_t\left(\frac{y+20}{35}\right)e^{-\frac{(x-30)^2+(y+20)^2}{1600}}
+\label{eq:campo_vx}
+\end{equation}
+\begin{equation}
+V_y(x,y) = 0.18\,v_0\sin\left(\frac{x}{45}\right) + w_t\left(\frac{x-30}{35}\right)e^{-\frac{(x-30)^2+(y+20)^2}{1600}}
+\label{eq:campo_vy}
+\end{equation}
+
+En la coordenada $(x_t, y_t)$ del aerogenerador, la rapidez local $\|\vec{V}\| = \sqrt{V_x^2+V_y^2}$ a $10\text{ m}$ de referencia se extrapola a la altura del buje $h$ mediante la ley de potencia atmosférica $v(h) = \|\vec{V}\|(h/10)^{0.14}$ [2]. Con densidad del aire $\rho = 1.225\text{ kg/m}^3$, la energía cinética específica $e_c$, la densidad de potencia cinética $P_{\text{din}}/A$ y la potencia eléctrica útil $P_{\text{eólica}}$ para un rotor de radio $R$ y coeficiente $C_p = 0.40$ (sujeto al límite teórico de Betz $C_{p,\operatorname{máx}} = 16/27 \approx 0.5926$ y ventana operativa $2.5 \le v(h) \le 25.0\text{ m/s}$) se obtienen como [2, 11]:
+\begin{equation}
+e_c = \frac{1}{2}\,v(h)^2\;\;[\text{J/kg}], \qquad
+\frac{P_{\text{din}}}{A} = \frac{1}{2}\,\rho\,v(h)^3\;\;[\text{W/m}^2]
+\label{eq:cinetica}
+\end{equation}
+\begin{equation}
+P_{\text{eólica}} = \frac{1}{2000}\,\rho\,\pi\,R^2\,C_p\,v(h)^3\;\;[\text{kW}]
+\label{eq:potencia_eolica}
+\end{equation}
+
+Además de trazar las líneas de corriente y vectores con \textit{Matplotlib}, se desarrolló un componente animado en \textit{HTML5}/\textit{SVG} y \textit{CSS} (\texttt{\_construir\_\allowbreak svg\_\allowbreak aerogenerador}) incrustado mediante \texttt{st.iframe}, cuyo periodo de rotación (\texttt{@keyframes spin}) es inversamente proporcional a $v(h)$, escalando la altura de la torre, el diámetro del área barrida y cinco líneas dinámicas de flujo incidente.
+
+\Needspace{6\baselineskip}
+\subsection{Módulo 2B: Divergencia, rotacional y clasificación espacial}
+
+Reutilizando exactamente las expresiones simbólicas \eqref{eq:campo_vx} y \eqref{eq:campo_vy}, \texttt{modules/\allowbreak eolico\_\allowbreak operadores.py} calcula con \textit{SymPy} la divergencia bidimensional y la componente vertical $z$ del rotacional [4]:
+\begin{equation}
+\nabla \cdot \vec{V} = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y}
+\label{eq:divergencia}
+\end{equation}
+\begin{equation}
+(\nabla \times \vec{V})_z = \frac{\partial V_y}{\partial x} - \frac{\partial V_x}{\partial y}
+\label{eq:rotacional}
+\end{equation}
+
+Mientras que $\nabla \cdot \vec{V} > 0$ revela zonas de expansión o aceleración del flujo, valores elevados de $|(\nabla \times \vec{V})_z|$ indican vorticidad intensa capaz de inducir fatiga estructural sobre las palas [2]. Sobre una malla de $41 \times 41$ nodos, se clasifica cada punto en Zona Apta ($\|\vec{V}\| \ge v_{\operatorname{mín}}$ y $|(\nabla\times\vec{V})_z| \le \tau_{\operatorname{máx}}$), Precaución ($\|\vec{V}\| \ge 0.75\,v_{\operatorname{mín}}$ y $|(\nabla\times\vec{V})_z| \le 1.6\,\tau_{\operatorname{máx}}$) y No Apta, sugiriendo automáticamente la coordenada óptima que maximiza $\|\vec{V}\| - 2|(\nabla\times\vec{V})_z|$.
+
+\Needspace{6\baselineskip}
+\subsection{Módulo 3: Integral doble de irradiancia e integral de línea de pérdidas}
+
+En \texttt{modules/\allowbreak energia.py}, la energía solar diaria sobre un arreglo rectangular $R = [0, L] \times [0, W]$ con atenuación parabólica de borde $c_{\text{sombra}}$ y factor de captación angular $f_{\text{orient}} = \operatorname{máx}(0, \hat{n}\cdot\hat{s})$ se obtiene mediante cuadratura numérica adaptativa (\texttt{scipy.integrate.\allowbreak dblquad}), heredando la eficiencia nominal $\eta_{\text{tec}}$ y el factor de rendimiento $f_{\text{tec}}$ del arreglo fotovoltaico [12]:
+\begin{equation}
+I(x,y) = I_{\text{ref}}\,f_{\text{orient}}\left[1 - c_{\text{sombra}}\left(\left(\frac{x}{L}-\frac{1}{2}\right)^2 + \left(\frac{y}{W}-\frac{1}{2}\right)^2\right)\right]
+\label{eq:irradiancia_xy}
+\end{equation}
+\begin{equation}
+E_{\text{solar, día}} = \frac{\eta_{\text{tec}}\,f_{\text{tec}} \cdot \text{HSP}}{1000}\int_{0}^{L}\int_{0}^{W}\operatorname{máx}\bigl(0,\,I(x,y)\bigr)\,dy\,dx\;\;[\text{kWh/día}]
+\label{eq:integral_doble}
+\end{equation}
+
+Por su parte, las pérdidas acumuladas en el tendido eléctrico desde el origen $(0,0)$ hasta el centro de carga $(D, 0.4D)$ se modelan como una integral de línea sobre un campo vectorial resistivo no conservativo $\vec{F}_{\text{pérd}}(x,y) = c_{\text{base}}\,(1 + 0.008x + 0.004y,\; 0.35 + 0.005y)$ evaluada con \texttt{scipy.integrate.\allowbreak quad} a lo largo de la curva parametrizada $\vec{r}(t)$ para $t \in [0, 1]$ (trayectoria recta o curva con desvío senoidal $0.25D\sin(\pi t)$) [4, 12]:
+\begin{equation}
+E_{\text{pérd, día}} = \int_C \vec{F}_{\text{pérd}}(x,y)\cdot d\vec{r} = \int_{0}^{1}\left(F_x\bigl(\vec{r}(t)\bigr)\frac{dx}{dt} + F_y\bigl(\vec{r}(t)\bigr)\frac{dy}{dt}\right)dt\;\;[\text{kWh/día}]
+\label{eq:integral_linea}
+\end{equation}
+
+\Needspace{6\baselineskip}
+\subsection{Módulo 4: Balance neto, ahorro económico e impacto ambiental}
+
+Finalmente, \texttt{modules/\allowbreak impacto.py} consolida la energía eólica mensual estimada ($E_{\text{eólica, mes}} = 30 \cdot 24 \cdot 0.35 \cdot P_{\text{eólica}}$, usando un factor de planta de $0.35$) junto con $E_{\text{solar, mes}} = 30\,E_{\text{solar, día}}$ y $E_{\text{pérd, mes}} = 30\,E_{\text{pérd, día}}$. El balance neto entregado, el ahorro monetario mensual $A$ (para una tarifa $\tau$ en MXN/kWh) y las emisiones evitadas $M_{\text{CO}_2}$ (con factor de emisión de red $f_{\text{red}} = 0.435\text{ kg CO}_2/\text{kWh}$) se definen mediante:
+\begin{equation}
+E_{\text{neta}} = \operatorname{máx}\bigl(0,\; E_{\text{solar, mes}} + E_{\text{eólica, mes}} - E_{\text{pérd, mes}}\bigr)\;\;[\text{kWh/mes}]
+\label{eq:energia_neta}
+\end{equation}
+\begin{equation}
+A = E_{\text{neta}} \cdot \tau\;\;[\text{MXN/mes}], \qquad
+M_{\text{CO}_2} = E_{\text{neta}} \cdot f_{\text{red}}\;\;[\text{kg CO}_2/\text{mes}]
+\label{eq:impacto_eco_amb}
+\end{equation}
+
+\Needspace{6\baselineskip}
+\section{Resultados}
+
+\Needspace{6\baselineskip}
+\subsection{Verificación funcional, interfaz y despliegue en producción}
+
+Las pruebas de compilación sintáctica (\texttt{py\_compile}) sobre \texttt{app.py} y los siete archivos del paquete \texttt{modules/} concluyeron sin fallos. Al ejecutar la suite automatizada \textit{AppTest} de \textit{Streamlit} [8], la plataforma renderizó las cinco pestañas sin excepciones, errores ni advertencias (\texttt{ERRORS: 0}, \texttt{WARNINGS: 0}), validando la selección de Suchiapa, Chiapas ($16.615^\circ\text{ N}, -93.100^\circ\text{ O}$), la transición automática al perfil \texttt{"Personalizado"} tras editar manualmente la longitud, y la propagación de cambios en el arreglo fotovoltaico: al incrementar de $6$ a $12$ paneles monocristalinos de $450\text{ W}$ ($2.59\text{ kW} \rightarrow 5.18\text{ kW}$), la energía solar mensual aumentó de $425.5\text{ kWh/mes}$ a $845.0\text{ kWh/mes}$, mientras que al cambiar la tecnología a silicio amorfo con $12$ paneles la potencia instantánea descendió de $5.18\text{ kW}$ a $3.37\text{ kW}$.
+
+La Figura~\ref{fig:solar} muestra la vista de escritorio del módulo Solar con el mapa interactivo de México desplegado en su parte superior y el panel fotovoltaico tridimensional junto a la superficie $P(\beta,\gamma)$ para el perfil predeterminado de Tuxtla Gutiérrez, Chiapas.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/01_solar_escritorio.png}
+    \caption{Vista de escritorio del módulo Solar con el mapa geográfico de México y las gráficas tridimensionales de orientación y potencia.}
+    \label{fig:solar}
+\end{figure}
+
+Al cambiar el perfil regional hacia Arriaga, Chiapas ($v_0 = 8.6\text{ m/s}$), el módulo de Campo Vectorial Eólico actualizó instantáneamente las tarjetas cinéticas y el aerogenerador \textit{SVG} animado, como se observa en la Figura~\ref{fig:eolico_campo}. En este escenario, el rotor operó a $11.34\text{ m/s}$ a la altura del buje ($18\text{ m}$), entregando $7.02\text{ kW}$ con una densidad de potencia cinética de $894.2\text{ W/m}^2$ ($26.6\times$ superior a una ciudad de viento moderado de $3.8\text{ m/s}$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/02_eolico_campo.png}
+    \caption{Vista del módulo Eólico · Campo para Arriaga, Chiapas, mostrando el campo de velocidades y el aerogenerador \textit{SVG} paramétrico animado.}
+    \label{fig:eolico_campo}
+\end{figure}
+
+De igual forma, la pestaña de Operadores Vectoriales (véase la Figura~\ref{fig:eolico_ops}) generó en vivo los mapas de calor de divergencia ($\nabla\cdot\vec{V} = -0.0428\text{ s}^{-1}$ en el origen) y rotacional vertical ($(\nabla\times\vec{V})_z = +0.0144\text{ s}^{-1}$), identificando el punto óptimo sugerido en $(-30, 15)\text{ m}$ con rapidez de $11.57\text{ m/s}$ dentro de la zona verde apta.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/03_eolico_operadores.png}
+    \caption{Mapas de calor de divergencia, rotacional vertical y clasificación espacial de zonas aptas en el módulo Eólico · Operadores.}
+    \label{fig:eolico_ops}
+\end{figure}
+
+En la pestaña de Energía (véase la Figura~\ref{fig:energia}), la cuadratura doble sobre un arreglo de $4.20\text{ m} \times 2.90\text{ m}$ en Arriaga produjo $13.41\text{ kWh/día}$ ($402.2\text{ kWh/mes}$), que al sumarse a $58.99\text{ kWh/día}$ eólicos y descontar $-0.48\text{ kWh/día}$ de pérdidas por integral de línea sobre un tendido recto de $25\text{ m}$, entregó un neto de $71.92\text{ kWh/día}$ ($2,157.7\text{ kWh/mes}$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/04_energia.png}
+    \caption{Superficie tridimensional de irradiancia $I(x,y)$ y trayectoria $C$ de pérdidas resistivas en el módulo de Energía.}
+    \label{fig:energia}
+\end{figure}
+
+El balance consolidado en el módulo de Impacto (véase la Figura~\ref{fig:impacto}) reportó un ahorro estimado de \$6,149.56~MXN/mes (\$73,795~MXN/año) y $938.6\text{ kg CO}_2/\text{mes}$ evitados ($11.26\text{ ton/año}$) respecto a un consumo residencial de $450\text{ kWh/mes}$ con tarifa de \$2.85~MXN/kWh.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/05_impacto.png}
+    \caption{Indicadores económicos, emisiones evitadas y gráficas comparativas mensual y anual en el módulo de Impacto.}
+    \label{fig:impacto}
+\end{figure}
+
+La respuesta adaptativa en dispositivos móviles se verificó con \textit{Playwright} en un \textit{viewport} de $390 \times 844\text{ px}$ (véase la Figura~\ref{fig:movil}), comprobando un ancho de desplazamiento nulo (\texttt{scrollWidth = clientWidth = 390 px}) sin encimes de etiquetas ni recortes en métricas o pestañas.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[height=0.48\textheight, keepaspectratio]{figures/06_vista_movil.png}
+    \caption{Renderizado completo en vista móvil ($390 \times 844\text{ px}$) del módulo Eólico · Campo sin desbordamiento horizontal.}
+    \label{fig:movil}
+\end{figure}
+
+En materia de infraestructura, el simulador quedó desplegado en producción sobre una instancia \textit{Ubuntu ARM64} en \textit{Oracle Cloud Infrastructure} (OCI), operando como servicio persistente administrado por \textit{systemd} (\texttt{vectorlab.service}) detrás de un \textit{proxy} inverso en \textit{Nginx} con soporte \textit{WebSocket} para \textit{Streamlit} y cifrado \textit{SSL}/\textit{HTTPS} mediante \textit{Let's Encrypt}/\textit{Certbot} en la dirección pública \url{https://helio-wind.duckdns.org}.
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\subsection{Comparativa regional verificada}
+
+La Tabla~\ref{tab:perfiles} concentra los parámetros físicos configurados en \texttt{PERFILES\_\allowbreak MEXICO} para las nueve ubicaciones nacionales implementadas en \texttt{modules/\allowbreak utils.py} [3, 5].
+
+\begin{table}[htbp]
+\centering
+\caption{Perfiles climáticos y geográficos de México integrados en el simulador.}
+\label{tab:perfiles}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
+\toprule
+\textbf{Ubicación} & \textbf{Latitud} & \textbf{Longitud} & \textbf{HSP} & \textbf{Irrad.} & \textbf{Viento $v_0$} \\
+ & \textbf{($^\circ$)} & \textbf{($^\circ$)} & \textbf{(h/día)} & \textbf{($\text{W/m}^2$)} & \textbf{(m/s)} \\
+\midrule
+Tuxtla Gutiérrez, Chiapas & 16.75 & $-93.12$ & 5.6 & 960.0 & 3.9 \\
+Suchiapa, Chiapas & 16.615 & $-93.100$ & 5.6 & 965.0 & 4.1 \\
+Arriaga, Chiapas & 16.24 & $-93.90$ & 5.8 & 980.0 & 8.6 \\
+La Ventosa, Oaxaca & 16.55 & $-94.95$ & 5.8 & 950.0 & 9.8 \\
+Hermosillo, Sonora & 29.07 & $-110.96$ & 6.4 & 1,050.0 & 4.5 \\
+Monterrey, Nuevo León & 25.68 & $-100.31$ & 5.4 & 930.0 & 5.5 \\
+Ciudad de México & 19.43 & $-99.13$ & 5.1 & 910.0 & 3.8 \\
+Guadalajara, Jalisco & 20.66 & $-103.35$ & 5.6 & 960.0 & 4.2 \\
+Mérida, Yucatán & 20.97 & $-89.59$ & 5.7 & 940.0 & 5.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Al ejecutar una evaluación comparativa controlada con \textit{AppTest} bajo condiciones uniformes de referencia (arreglo solar de $12\text{ m}^2$, turbina de $h = 18\text{ m}$ y $R = 2.5\text{ m}$ en $(0,0)$, consumo mensual de $450\text{ kWh}$ y tarifa de \$2.85~MXN/kWh), se obtuvieron los resultados expuestos en la Tabla~\ref{tab:resultados_regionales}.
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados comparativos de generación, ahorro y mitigación ambiental por perfil regional.}
+\label{tab:resultados_regionales}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccccc@{}}
+\toprule
+\textbf{Ciudad} & \textbf{Solar} & \textbf{Eólica} & \textbf{Neta} & \textbf{Ahorro} & \textbf{$\text{CO}_2$} & \textbf{Cobertura} \\
+ & \textbf{(kWh/mes)} & \textbf{(kWh/mes)} & \textbf{(kWh/mes)} & \textbf{(MXN/mes)} & \textbf{(kg/mes)} & \textbf{(\%)} \\
+\midrule
+La Ventosa, Oaxaca & 390.1 & 2,645.2 & 3,021.0 & 8,609.75 & 1,314.1 & 671.3\% \\
+Arriaga, Chiapas & 402.2 & 1,769.8 & 2,157.7 & 6,149.56 & 938.6 & 479.5\% \\
+Hermosillo, Sonora & 471.2 & 235.8 & 692.7 & 1,974.32 & 301.3 & 153.9\% \\
+Tuxtla Gutiérrez, Chis. & 380.7 & 150.1 & 516.4 & 1,471.81 & 224.6 & 114.8\% \\
+Ciudad de México & 329.2 & 138.2 & 453.1 & 1,291.41 & 197.1 & 100.7\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los datos obtenidos evidenciaron la sensibilidad cúbica del recurso eólico: mientras la velocidad base en La Ventosa ($9.8\text{ m/s}$) representó $2.58\times$ la de la Ciudad de México ($3.8\text{ m/s}$), su densidad de potencia cinética ($576.48\text{ W/m}^2$ con techo de Betz de $341.62\text{ W/m}^2$) superó en $17.15\times$ a la de la capital ($33.61\text{ W/m}^2$). Por el contrario, Hermosillo, Sonora lideró el desempeño fotovoltaico mensual con $471.2\text{ kWh/mes}$ gracias a sus $6.4\text{ h/día}$ de HSP y $1,050\text{ W/m}^2$ de irradiancia promedio.
+
+\FloatBarrier
+\Needspace{6\baselineskip}
+\section{Conclusiones}
+
+Se cumplió satisfactoriamente con el diseño, programación, validación y despliegue productivo de \textit{Helio-Wind VectorLab}. La integración de cálculo simbólico con \textit{SymPy} y cuadratura numérica con \textit{SciPy} permitió traducir operadores vectoriales abstractos ---gradiente, divergencia, rotacional, integral doble e integral de línea--- en métricas físicas e indicadores de impacto comprensibles para la toma de decisiones en sistemas de generación distribuida.
+
+La incorporación de perfiles climáticos de Chiapas y el resto de México demostró cuantitativamente cómo la elección del emplazamiento determina el balance óptimo entre energía solar y eólica, validando el escalamiento cúbico de potencia en corredores como Arriaga y La Ventosa frente a entornos urbanos. La interfaz clara \textit{responsive} con gráficas en fondo blanco, el aerogenerador \textit{SVG} animado y la disponibilidad continua en \url{https://helio-wind.duckdns.org} consolidaron una herramienta robusta tanto para la defensa académica como para el análisis didáctico interactivo.
+
+Como trabajo futuro, se plantea sustituir el campo de viento estacionario analítico por datos meteorológicos horarios importados mediante \textit{API} climáticas, incorporar modelos de degradación térmica en los paneles fotovoltaicos, integrar la selección normalizada de calibres de conductor (AWG) en el cálculo de pérdidas y añadir el análisis financiero de retorno de inversión (ROI).
+
+% ==============================================================================
+% 6. REFERENCIAS (Página completa dedicada para evitar cortes en la bibliografía)
+% ==============================================================================
+\clearpage
+\section*{Referencias}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2.2em]
+    \item Duffie JA, Beckman WA, Blair N. \textit{Solar Engineering of Thermal Processes, Photovoltaics and Wind}. 5th ed. Hoboken: John Wiley \& Sons; 2020.
+    \item Manwell JF, McGowan JG, Rogers AL. \textit{Wind Energy Explained: Theory, Design and Application}. 2nd ed. Chichester: John Wiley \& Sons; 2009.
+    \item Secretaría de Energía (SENER). \textit{Atlas Nacional de Zonas con Alto Potencial de Energías Limpias (AZEL)}. Ciudad de México: Gobierno de México; 2023.
+    \item Marsden JE, Tromba AJ. \textit{Cálculo Vectorial}. 6.ª ed. Madrid: Pearson Educación; 2018.
+    \item Comisión Nacional para el Uso Eficiente de la Energía (CONUEE). \textit{Guía práctica de sistemas fotovoltaicos interconectados y aprovechamiento solar en México}. Ciudad de México: Gobierno de México; 2022.
+    \item Green MA, Dunlop ED, Yoshita M, Kopidakis N, Bothe K, Siefer G, et al. Solar cell efficiency tables (Version 63). \textit{Progress in Photovoltaics: Research and Applications}. 2024;32(1):3--13.
+    \item Luque A, Hegedus S, editors. \textit{Handbook of Photovoltaic Science and Engineering}. 2nd ed. Chichester: John Wiley \& Sons; 2011.
+    \item Streamlit Inc. \textit{Streamlit Documentation: Session State, Theming and AppTest API}. San Francisco: Snowflake Inc.; 2026. Disponible en: \url{https://docs.streamlit.io}
+    \item Meurer A, Smith CP, Paprocki M, Čertík O, Kirpichev SB, Rocklin M, et al. SymPy: symbolic computing in Python. \textit{PeerJ Computer Science}. 2017;3:e103.
+    \item Harris CR, Millman KJ, van der Walt SJ, Gommers R, Virtanen P, Cournapeau D, et al. Array programming with NumPy. \textit{Nature}. 2020;585(7825):357--362.
+    \item Burton T, Jenkins N, Sharpe D, Bossanyi E. \textit{Wind Energy Handbook}. 2nd ed. Chichester: John Wiley \& Sons; 2011.
+    \item Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. \textit{Nature Methods}. 2020;17(3):261--272.
+    \item Hunter JD. Matplotlib: a 2D graphics environment. \textit{Computing in Science \& Engineering}. 2007;9(3):90--95.
+    \item Plotly Technologies Inc. \textit{Collaborative Data Science and Graphing Libraries for Python}. Montreal: Plotly; 2025. Disponible en: \url{https://plotly.com/python/}
+    \item Stewart J. \textit{Cálculo de Varias Variables: Trascendentes Tempranas}. 8.ª ed. Ciudad de México: Cengage Learning; 2018.
+\end{enumerate}
+
+% ==============================================================================
+% 7. SEMBLANZAS (Opcional — descomentar si el docente las solicita en el entregable)
+% ==============================================================================
+%\section*{Acerca de los autores}
+%\begin{tabular}{@{}p{4.2cm}p{11.0cm}@{}}
+%\toprule
+%\textbf{Carlos Alberto Lázaro} & Estudiante de 4.º cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas (Matrícula: 253457). Líder del Módulo Solar y optimización mediante gradiente en \textit{SymPy}. \\
+%\midrule
+%\textbf{Agustín Mauricio Gómez} & Estudiante de 4.º cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas (Matrícula: 253404). Líder del Módulo Eólico, modelado de campo vectorial y turbina animada en \textit{SVG}. \\
+%\midrule
+%\textbf{José Damián Anzueto} & Estudiante de 4.º cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas (Matrícula: 253732). Líder de operadores diferenciales vectoriales (divergencia, rotacional y zonas aptas). \\
+%\midrule
+%\textbf{Joseph Emiliano Ovando} & Estudiante de 4.º cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas (Matrícula: 253446). Líder del Módulo de Energía e integración numérica doble y de línea en \textit{SciPy}. \\
+%\midrule
+%\textbf{Carlos Mario Muñoz} & Estudiante de 4.º cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas (Matrícula: 253687). Líder del Módulo de Impacto Económico y Ambiental. \\
+%\midrule
+%\textbf{Alexander Arroyo Ruiz} & Estudiante de 4.º cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas (Matrícula: 253426). Arquitecto \textit{UI}/\textit{responsive}, integración en \textit{Streamlit}, perfiles regionales, despliegue en OCI y documentación. \\
+%\bottomrule
+%\end{tabular}
+
+\end{document}

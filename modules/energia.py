@@ -67,7 +67,10 @@ def calcular_integral_doble_irradiancia(
     i_stc = float(
         st.session_state.get("irradiancia_sitio_w_m2", CONSTANTES_FISICAS["IRRADIANCIA_STC_W_M2"])
     )
-    eficiencia = CONSTANTES_FISICAS["EFICIENCIA_SOLAR_BASE"]
+    eficiencia = float(
+        st.session_state.get("solar_eficiencia_panel", CONSTANTES_FISICAS["EFICIENCIA_SOLAR_BASE"])
+    )
+    factor_tec = float(st.session_state.get("solar_factor_tecnologia", 1.0))
 
     # Función escalar integranda I(x, y) en W/m² (nota: scipy.dblquad recibe (y, x))
     def densidad_irradiancia(y: float, x: float) -> float:
@@ -85,8 +88,8 @@ def calcular_integral_doble_irradiancia(
         lambda _: ancho_m,
     )
 
-    # Conversión de potencia incidente (W) a potencia eléctrica (kW) y energía (kWh)
-    potencia_electrica_kw = (irradiancia_total_w * eficiencia) / 1000.0
+    # Conversión de potencia incidente (W) a potencia eléctrica (kW) aplicando eficiencia y tecnología
+    potencia_electrica_kw = (irradiancia_total_w * eficiencia * factor_tec) / 1000.0
     energia_dia = potencia_electrica_kw * horas_sol_pico
     energia_mes = energia_dia * CONSTANTES_FISICAS["DIAS_POR_MES"]
     return potencia_electrica_kw, energia_dia, energia_mes
@@ -203,9 +206,9 @@ def _graficar_irradiancia_superficie(
         scene=dict(
             aspectmode="manual",
             aspectratio=dict(x=1.0, y=1.0, z=0.82),
-            xaxis=dict(title="Largo x (m)", backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(title="Ancho y (m)", backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(title="I(x, y) (W/m²)", backgroundcolor="rgba(0,0,0,0)"),
+            xaxis=dict(title="Largo x (m)", backgroundcolor="#FFFFFF"),
+            yaxis=dict(title="Ancho y (m)", backgroundcolor="#FFFFFF"),
+            zaxis=dict(title="I(x, y) (W/m²)", backgroundcolor="#FFFFFF"),
         ),
         scene_camera=dict(eye=dict(x=1.65, y=-1.65, z=1.2)),
     )
@@ -248,8 +251,8 @@ def _graficar_trayectoria_perdidas(
             mode="markers+text",
             text=["Generación (0,0)", f"Carga ({distancia_m:.0f}, {0.4*distancia_m:.0f})"],
             textposition=["bottom right", "top left"],
-            textfont=dict(color="#F1F5F9"),
-            marker=dict(size=10, color=["#06B6D4", "#10B981"]),
+            textfont=dict(color="#0F172A"),
+            marker=dict(size=10, color=["#0284C7", "#059669"]),
             showlegend=False,
         )
     )
@@ -299,10 +302,18 @@ def render() -> None:
         "superficial de radiación y el trayecto de transmisión C para reportar kWh/día y kWh/mes.",
         color_acento="#10B981",
     )
-    area_solar_ref = float(st.session_state.get("solar_area_m2", 12.0))
+    area_solar_ref = float(st.session_state.get("solar_area_m2", 12.86))
     factor_orient = float(st.session_state.get("solar_factor_orientacion", 1.0))
     horas_sol_pico = float(st.session_state.get("horas_sol_pico", 5.5))
     potencia_eolica_kw = float(st.session_state.get("eolico_potencia_actual_kw", 1.5))
+
+    # Sincroniza L y W automáticamente cuando cambia la configuración del arreglo en Solar
+    if st.session_state.get("energia_ultimo_area_solar") != area_solar_ref:
+        largo_sync = float(np.clip(round(np.sqrt(area_solar_ref) * 1.2, 1), 1.0, 25.0))
+        ancho_sync = float(np.clip(round(area_solar_ref / max(largo_sync, 0.5), 1), 1.0, 20.0))
+        st.session_state["energia_largo_m"] = largo_sync
+        st.session_state["energia_ancho_m"] = ancho_sync
+        st.session_state["energia_ultimo_area_solar"] = area_solar_ref
 
     col_ctrl, col_viz = st.columns([3, 7], gap="large")
 
@@ -310,8 +321,8 @@ def render() -> None:
     with col_ctrl:
         with st.container(border=True):
             st.markdown('<div class="section-kicker">Integral Doble (Captación)</div>', unsafe_allow_html=True)
-            largo_m = st.slider("Largo del arreglo L (m)", 2.0, 15.0, round(np.sqrt(area_solar_ref) * 1.2, 1), 0.5)
-            ancho_m = st.slider("Ancho del arreglo W (m)", 1.5, 12.0, round(area_solar_ref / max(largo_m, 1.0), 1), 0.5)
+            largo_m = st.slider("Largo del arreglo L (m)", 1.0, 25.0, step=0.5, key="energia_largo_m")
+            ancho_m = st.slider("Ancho del arreglo W (m)", 1.0, 20.0, step=0.5, key="energia_ancho_m")
             factor_sombra = st.slider("Atenuación / sombra en bordes", 0.0, 0.8, 0.15, 0.05)
 
             st.divider()

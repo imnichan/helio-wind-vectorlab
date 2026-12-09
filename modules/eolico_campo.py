@@ -197,34 +197,35 @@ def _graficar_campo_viento(
     X, Y, Vx, Vy, rapidez = evaluar_campo_en_malla(v0, turbulencia, limite_m=100.0, n_puntos=21)
 
     fig, ax = plt.subplots(figsize=(6.2, 4.9), dpi=120)
-    # Fondo transparente para integrarse en la tarjeta oscura de telemetría
-    fig.patch.set_alpha(0.0)
-    ax.set_facecolor("none")
+    # Fondo blanco limpio para integrarse en el tema claro de alto contraste
+    fig.patch.set_facecolor("#FFFFFF")
+    fig.patch.set_alpha(1.0)
+    ax.set_facecolor("#FFFFFF")
 
-    contorno = ax.contourf(X, Y, rapidez, levels=16, cmap="GnBu_r", alpha=0.84)
+    contorno = ax.contourf(X, Y, rapidez, levels=16, cmap="GnBu_r", alpha=0.80)
     cbar = fig.colorbar(contorno, ax=ax, shrink=0.86, pad=0.03)
-    cbar.set_label("Rapidez ||V|| (m/s)", color="#CBD5E1", fontsize=9)
-    cbar.ax.tick_params(colors="#CBD5E1", labelsize=8)
-    cbar.outline.set_edgecolor("#334155")
+    cbar.set_label("Rapidez ||V|| (m/s)", color="#0F172A", fontsize=9)
+    cbar.ax.tick_params(colors="#334155", labelsize=8)
+    cbar.outline.set_edgecolor("#CBD5E1")
 
     # Líneas de corriente tangentes al campo vectorial V(x, y) y malla de flechas
-    ax.streamplot(X, Y, Vx, Vy, color="#F1F5F9", density=1.05, linewidth=0.75, arrowsize=0.95)
-    ax.quiver(X[::2, ::2], Y[::2, ::2], Vx[::2, ::2], Vy[::2, ::2], color="#22D3EE", alpha=0.85)
+    ax.streamplot(X, Y, Vx, Vy, color="#0F172A", density=1.05, linewidth=0.75, arrowsize=0.95)
+    ax.quiver(X[::2, ::2], Y[::2, ::2], Vx[::2, ::2], Vy[::2, ::2], color="#0284C7", alpha=0.90)
 
     # Marcador de la ubicación actual del aerogenerador sobre el terreno
     ax.scatter(
         [pos_x], [pos_y], color="#F59E0B", s=110, zorder=5,
-        edgecolors="#0B1120", linewidth=1.8, label="Aerogenerador",
+        edgecolors="#0F172A", linewidth=1.8, label="Aerogenerador",
     )
-    ax.set_title("Campo Vectorial del Viento V(x, y)", color="#F1F5F9", fontsize=11, fontweight="bold", loc="left", pad=10)
-    ax.set_xlabel("Coordenada X (m)", color="#CBD5E1", fontsize=9)
-    ax.set_ylabel("Coordenada Y (m)", color="#CBD5E1", fontsize=9)
-    ax.tick_params(colors="#94A3B8", labelsize=8)
+    ax.set_title("Campo Vectorial del Viento V(x, y)", color="#0F172A", fontsize=11, fontweight="bold", loc="left", pad=10)
+    ax.set_xlabel("Coordenada X (m)", color="#334155", fontsize=9)
+    ax.set_ylabel("Coordenada Y (m)", color="#334155", fontsize=9)
+    ax.tick_params(colors="#334155", labelsize=8)
     for spine in ax.spines.values():
-        spine.set_edgecolor("#1E293B")
-    legend = ax.legend(loc="upper right", frameon=True, facecolor="#0F172A", edgecolor="#334155", fontsize=8)
+        spine.set_edgecolor("#CBD5E1")
+    legend = ax.legend(loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", fontsize=8)
     for text in legend.get_texts():
-        text.set_color("#F1F5F9")
+        text.set_color("#0F172A")
     ax.set_aspect("equal")
     fig.tight_layout()
     return fig
@@ -322,9 +323,9 @@ def _construir_svg_aerogenerador(
     <style>
       * {{ box-sizing: border-box; margin: 0; padding: 0; }}
       body {{
-        background: transparent;
+        background: #FFFFFF;
         font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        color: #F1F5F9;
+        color: #0F172A;
         overflow: hidden;
       }}
       .wrap {{
@@ -333,6 +334,7 @@ def _construir_svg_aerogenerador(
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        background: #FFFFFF;
       }}
       .title-bar {{
         display: flex;
@@ -344,7 +346,7 @@ def _construir_svg_aerogenerador(
       .title-text {{
         font-size: 13.5px;
         font-weight: 700;
-        color: #F1F5F9;
+        color: #0F172A;
       }}
       .status-pill {{
         font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -353,7 +355,7 @@ def _construir_svg_aerogenerador(
         padding: 3px 8px;
         border-radius: 999px;
         color: {estado_color};
-        background: rgba(15, 23, 42, 0.9);
+        background: #F8FAFC;
         border: 1px solid {estado_color};
       }}
       .hud-grid {{
@@ -363,21 +365,21 @@ def _construir_svg_aerogenerador(
         padding: 0 6px 6px 6px;
       }}
       .hud-cell {{
-        background: #0F172A;
-        border: 1px solid #1E293B;
+        background: #F8FAFC;
+        border: 1px solid #CBD5E1;
         border-radius: 8px;
         padding: 5px 8px;
       }}
       .hud-lbl {{
         font-size: 9.5px;
-        color: #94A3B8;
+        color: #475569;
         text-transform: uppercase;
         letter-spacing: 0.04em;
       }}
       .hud-val {{
         font-size: 12.5px;
         font-weight: 700;
-        color: #22D3EE;
+        color: #0284C7;
         margin-top: 1px;
       }}
       svg {{
@@ -427,47 +429,48 @@ def _construir_svg_aerogenerador(
         <svg viewBox="0 0 460 390" preserveAspectRatio="xMidYMid meet">
           <defs>
             <pattern id="cadgrid" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.7" />
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8" />
             </pattern>
             <radialGradient id="sweptGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.10" />
-              <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.01" />
+              <stop offset="0%" stop-color="#0284C7" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#0284C7" stop-opacity="0.02" />
             </radialGradient>
           </defs>
 
-          <rect x="4" y="4" width="452" height="382" rx="10" fill="url(#cadgrid)" stroke="#1E293B" stroke-width="1" />
+          <rect x="4" y="4" width="452" height="382" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+          <rect x="4" y="4" width="452" height="382" rx="10" fill="url(#cadgrid)" />
 
           <!-- Terreno -->
-          <line x1="18" y1="362" x2="442" y2="362" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" />
-          <text x="436" y="378" text-anchor="end" fill="#64748B" font-size="10">COTA 0.0 m</text>
+          <line x1="18" y1="362" x2="442" y2="362" stroke="#059669" stroke-width="3.5" stroke-linecap="round" />
+          <text x="436" y="378" text-anchor="end" fill="#475569" font-size="10">COTA 0.0 m</text>
 
           <!-- Cota de altura de torre -->
-          <line x1="398" y1="{cy:.1f}" x2="398" y2="362" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" />
-          <line x1="392" y1="{cy:.1f}" x2="404" y2="{cy:.1f}" stroke="#475569" stroke-width="1.2" />
-          <line x1="392" y1="362" x2="404" y2="362" stroke="#475569" stroke-width="1.2" />
-          <text x="408" y="{(cy + 362) / 2:.1f}" fill="#94A3B8" font-size="10">H={altura_m:.0f}m</text>
+          <line x1="398" y1="{cy:.1f}" x2="398" y2="362" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="392" y1="{cy:.1f}" x2="404" y2="{cy:.1f}" stroke="#64748B" stroke-width="1.2" />
+          <line x1="392" y1="362" x2="404" y2="362" stroke="#64748B" stroke-width="1.2" />
+          <text x="408" y="{(cy + 362) / 2:.1f}" fill="#475569" font-size="10">H={altura_m:.0f}m</text>
 
           <!-- Flujo laminar del viento incidente -->
           {''.join(lineas_viento_svg)}
 
           <!-- Círculo de área barrida A = π R² -->
-          <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_px:.1f}" fill="url(#sweptGlow)" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4" />
-          <text x="{cx:.1f}" y="{cy + r_px + 14:.1f}" text-anchor="middle" fill="#64748B" font-size="10">R = {radio_m:.2f} m</text>
+          <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_px:.1f}" fill="url(#sweptGlow)" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5 4" />
+          <text x="{cx:.1f}" y="{cy + r_px + 14:.1f}" text-anchor="middle" fill="#475569" font-size="10">R = {radio_m:.2f} m</text>
 
           <!-- Torre troncocónica -->
-          <polygon points="{cx - 9:.1f},362 {cx + 9:.1f},362 {cx + 4:.1f},{cy:.1f} {cx - 4:.1f},{cy:.1f}" fill="#475569" stroke="#64748B" stroke-width="1" />
+          <polygon points="{cx - 9:.1f},362 {cx + 9:.1f},362 {cx + 4:.1f},{cy:.1f} {cx - 4:.1f},{cy:.1f}" fill="#64748B" stroke="#475569" stroke-width="1" />
           <rect x="{cx - 12:.1f}" y="357" width="24" height="6" rx="2" fill="#334155" />
 
           <!-- Rotor animado (3 aspas a 120°) -->
           <g class="rotor">
-            <path d="{pala_path}" fill="#06B6D4" stroke="#E0F2FE" stroke-width="0.9" />
-            <path d="{pala_path}" fill="#06B6D4" stroke="#E0F2FE" stroke-width="0.9" transform="rotate(120 {cx:.1f} {cy:.1f})" />
-            <path d="{pala_path}" fill="#06B6D4" stroke="#E0F2FE" stroke-width="0.9" transform="rotate(240 {cx:.1f} {cy:.1f})" />
+            <path d="{pala_path}" fill="#0284C7" stroke="#0F172A" stroke-width="0.9" />
+            <path d="{pala_path}" fill="#0284C7" stroke="#0F172A" stroke-width="0.9" transform="rotate(120 {cx:.1f} {cy:.1f})" />
+            <path d="{pala_path}" fill="#0284C7" stroke="#0F172A" stroke-width="0.9" transform="rotate(240 {cx:.1f} {cy:.1f})" />
           </g>
 
           <!-- Buje / Góndola -->
-          <circle cx="{cx:.1f}" cy="{cy:.1f}" r="7.5" fill="#0F172A" stroke="#F1F5F9" stroke-width="2" />
-          <circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.5" fill="#22D3EE" />
+          <circle cx="{cx:.1f}" cy="{cy:.1f}" r="7.5" fill="#0F172A" stroke="#FFFFFF" stroke-width="2" />
+          <circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.5" fill="#38BDF8" />
         </svg>
       </div>
     </body>

@@ -146,7 +146,7 @@ def _graficar_comparativa_mensual(
             name="Consumo",
             x=["Balance"],
             y=[consumo_mes],
-            marker_color="#94A3B8",
+            marker_color="#64748B",
         )
     )
 
@@ -197,7 +197,7 @@ def _graficar_proyeccion_anual(neta_mes: float, consumo_mes: float) -> go.Figure
         go.Scatter(
             x=meses, y=cons_mensual, mode="lines+markers",
             name="Consumida (kWh)",
-            line=dict(color="#94A3B8", width=2.5, dash="dash"),
+            line=dict(color="#475569", width=2.5, dash="dash"),
         )
     )
     aplicar_estilo_plotly(fig, "Proyección Estacional Anual", altura=410, es_3d=False)
@@ -266,8 +266,12 @@ def render() -> None:
                     f"demanda complementaria de red: {faltante:.1f} kWh/mes."
                 )
 
+            tipo_panel = str(st.session_state.get("solar_tipo_panel", "Monocristalino"))
+            num_paneles = int(st.session_state.get("solar_num_paneles", 6))
+            pot_panel = float(st.session_state.get("solar_potencia_panel_w", 450.0))
             st.markdown(
                 f"**Desglose mensual:**\n"
+                f"- Arreglo FV: `{num_paneles} × {pot_panel:.0f} W ({tipo_panel})`\n"
                 f"- Solar bruta: `{solar_mes:.1f} kWh`\n"
                 f"- Eólica bruta: `{eolica_mes:.1f} kWh`\n"
                 f"- Pérdidas en línea: `-{perdidas_mes:.1f} kWh`\n"
