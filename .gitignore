@@ -1,0 +1,31 @@
+# Entornos virtuales de Python
+.venv/
+venv/
+ENV/
+env/
+
+# Caché y compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Configuración de Streamlit local / secretos
+.streamlit/secrets.toml
+
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Exportaciones y reportes generados
+exports/
+*.tmp
