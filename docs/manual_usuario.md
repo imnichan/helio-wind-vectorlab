@@ -17,7 +17,7 @@ Este simulador web interactivo permite analizar el comportamiento de un **sistem
 
 ## 2. Requisitos de acceso e inicio rápido
 
-1. Abra la aplicación en su navegador web (computadora de escritorio o teléfono móvil) en la dirección local indicada por Streamlit (habitualmente `http://localhost:8501`).
+1. Abra la aplicación en su navegador web (computadora de escritorio o teléfono móvil) ingresando a la versión en producción ([https://helio-wind.duckdns.org](https://helio-wind.duckdns.org)) o, en ejecución local, a la dirección indicada por Streamlit (habitualmente `http://localhost:8501`).
 2. En el **panel lateral izquierdo** (accesible mediante el botón `>` en la esquina superior izquierda en dispositivos móviles) configure los **parámetros globales** del escenario:
    - Ubicación / latitud aproximada del sitio.
    - Consumo eléctrico mensual del usuario ($\text{kWh/mes}$).

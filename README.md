@@ -18,7 +18,7 @@
   </p>
 
   <p>
-    <a href="https://PENDIENTE-URL-ORACLE">Demo en vivo</a> ·
+    <a href="https://helio-wind.duckdns.org"><strong>Demo en vivo (https://helio-wind.duckdns.org)</strong></a> ·
     <a href="docs/manual_usuario.md">Manual de Usuario</a> ·
     <a href="#arquitectura-del-proyecto">Arquitectura</a> ·
     <a href="#instalación-y-ejecución-local">Instalación</a>
